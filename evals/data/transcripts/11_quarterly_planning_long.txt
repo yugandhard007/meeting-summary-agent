@@ -1,0 +1,81 @@
+Q1 planning - data platform team
+Attendees: Victor (head of data), Amara (data engineering), Jonas (analytics), Keiko (ML platform), Pedro (finance partner)
+
+Victor: Welcome everyone. This is the long one, so let's be disciplined. We have four topics: the warehouse migration, the self-serve analytics push, the feature store, and budget. I want to leave with owners and dates for everything that matters, and I want us to be honest about what we're not doing this quarter. Amara, start us off with the migration.
+Amara: Sure. Where we are: about sixty percent of the tables are on the new warehouse. The remaining forty percent are the hard ones, mostly the finance models and the old event pipelines that nobody fully understands anymore. The biggest risk is the finance models, because they feed the monthly close, and if those numbers move, Pedro's team will notice before we do.
+Pedro: We will notice, yes. And the auditors will notice after us. So for finance tables, I need a parallel run. Both warehouses for at least one full month close, and a reconciliation that shows the numbers match to the cent.
+Amara: That's fair, and it's what I would recommend anyway. A parallel run for one month close is doable if we start in January. It means the old warehouse stays up until mid February at least, which costs money.
+Victor: How much?
+Amara: Roughly eighteen thousand a month for the old cluster.
+Pedro: That's acceptable for one or two months. It is not acceptable for six.
+Victor: Okay, so the plan is a parallel run for the January close, and we decommission the old warehouse right after the reconciliation passes. Amara, can you own the migration plan for the finance tables, with the parallel run in it?
+Amara: Yes, I'll write the finance migration plan and share it with Pedro by the 20th.
+Pedro: Please include who signs off the reconciliation. It shouldn't be the same person who ran the migration.
+Amara: Good point, I'll put a named reviewer from finance in it.
+Victor: And the old event pipelines?
+Amara: Those are messier. There are about thirty jobs. Some of them, I honestly think nobody uses. I'd like to check the query logs and switch off anything with no reads in ninety days instead of migrating it.
+Jonas: I support that. Half of those tables I've never seen anyone query.
+Victor: Agreed, that's a good principle. Anything with no reads in ninety days gets switched off, not migrated. We give owners two weeks notice before we switch something off.
+Amara: I'll run the query log analysis and send the list of candidate jobs to the team by the end of next week.
+Victor: Great. Let's move on. Jonas, self-serve analytics.
+Jonas: So the goal we set last quarter was that product managers can answer their own basic questions without filing a ticket with us. We launched the semantic layer with twelve core metrics. Usage is okay, about forty weekly users, but the ticket volume to my team didn't really drop. It went from about ninety a month to about eighty.
+Victor: Why do you think it didn't drop more?
+Jonas: Two reasons, from what I hear. First, the metrics they want most aren't in the layer yet, especially retention by cohort and anything with revenue. Second, people don't trust the numbers when they don't match the old dashboards, and some of them don't match because the old dashboards were wrong.
+Pedro: Revenue metrics in a self-serve tool make me nervous, I'll be honest.
+Jonas: Understood. I'm not proposing raw revenue. I'm proposing the same revenue definitions finance already uses, exposed read-only, with your team approving the definitions.
+Pedro: If finance approves the definitions, I can accept that.
+Victor: Okay. Then Jonas, you add cohort retention and the finance-approved revenue metrics to the semantic layer this quarter.
+Jonas: Yes. I'll need a session with Pedro's team to agree on the definitions. I'll set that up in the first week of January.
+Pedro: Fine, send me the invite.
+Jonas: The trust problem is harder. I'd like to retire the old dashboards that disagree with the semantic layer, so there is one version of the truth.
+Victor: How many are we talking about?
+Jonas: About twenty-five dashboards. Some have executive viewers.
+Victor: I don't want to break the CEO's Monday dashboard without warning. Let's not retire anything this quarter. Instead, put a banner on each old dashboard that points to the new version, and we'll look at usage again in April.
+Jonas: Okay, banners instead of retiring. I can do that, it's a small job.
+Victor: Good. Keiko, the feature store.
+Keiko: Right. The feature store has been in pilot with the recommendations team for two months. Latency is fine, p99 is around 12 milliseconds online. The problem is adoption. The fraud team and the search team both want to use it, but they each need features we don't have yet, and my team is two people.
+Victor: What do they need?
+Keiko: Fraud needs streaming features, things like number of transactions in the last five minutes. Search needs batch embeddings refreshed daily. Streaming is the bigger lift, maybe six weeks. Embeddings are maybe two weeks.
+Victor: We can't do both properly with two people and also support recommendations.
+Keiko: That's my worry too.
+Amara: Could my team help with the streaming part? We already run Kafka for the event pipelines.
+Keiko: That would help a lot, actually.
+Amara: But not before the finance migration is done. That's February at the earliest.
+Victor: Okay, let me make a call. This quarter, the feature store does batch embeddings for search, because it's smaller and unblocks a team now. Streaming features for fraud move to next quarter, with Amara's team helping once the finance migration is done.
+Keiko: That works. I'll let the fraud team know, they'll be disappointed but they'll understand.
+Victor: Please do, and tell them it's a firm commitment for next quarter, not a maybe.
+Keiko: Will do. I'll talk to their lead this week.
+Victor: And the search embeddings, who builds that?
+Keiko: I'll build it with Tariq from my team. We'll aim to have it in production by the end of January.
+Victor: Good. Now, one thing I wanted to bring up before budget. We keep saying we need a data quality monitoring tool. Every quarter it comes up and every quarter nothing happens.
+Jonas: Because nobody owns it.
+Victor: Exactly. So let's decide whether we're doing it or not. I'd rather say no clearly than keep it on the list.
+Amara: My honest view: it's important, but with the migration going on, my team can't take it this quarter.
+Keiko: Same for us.
+Jonas: I could do a lightweight version. Just freshness and row count checks on the twenty most important tables, with alerts in Slack. Not a full tool.
+Victor: I like that. That's something real. Jonas, can you own the lightweight data quality checks?
+Jonas: Yes. I'll have freshness and row count checks on the top twenty tables by end of February.
+Victor: Great, so we're not buying a data quality tool this quarter, we're doing Jonas's lightweight checks. Pedro, budget.
+Pedro: Thanks. Headline: the data team spent 112 percent of its cloud budget last quarter. The overrun is mostly the warehouse, with both clusters running, and a few very expensive ad hoc queries.
+Victor: What do you need from us?
+Pedro: Two things. One, a forecast for this quarter that includes the parallel run. Two, some guard against the runaway queries. One single query last month cost four thousand dollars.
+Amara: Four thousand? Do you know who ran it?
+Pedro: It came from a service account used by the marketing notebooks.
+Jonas: That's probably the attribution notebook. It scans the full event table with no date filter.
+Victor: Okay. Amara, can you set per-user and per-service-account query cost limits on the new warehouse?
+Amara: Yes, the new warehouse supports that. I'll set them up next week, starting with a limit of 500 dollars per query, and we tune from there.
+Victor: And Jonas, talk to marketing about that notebook.
+Jonas: I'll fix the notebook with them, it just needs a date partition filter. I'll do it this week.
+Pedro: And the forecast?
+Victor: I'll do the forecast myself, I need to understand the numbers anyway. Pedro, you'll have it by the 22nd.
+Pedro: Thank you.
+Victor: Okay, before we close, let me go back to one thing. Earlier I gave the finance migration plan to Amara. But Amara, you're also doing the query log analysis, the cost limits, and later the streaming help. That's a lot.
+Amara: It is a lot. I was going to say something.
+Victor: Let's move the finance migration plan to Lucas on your team. He did the last finance model rebuild, so he knows those tables. You stay as the reviewer on the engineering side.
+Amara: That's better, honestly. Lucas will be happy to own it. Same deadline, the 20th?
+Victor: Same deadline, the 20th. I'll let Lucas know myself today, so it doesn't come as a surprise.
+Amara: Thanks.
+Jonas: One open question I have. The semantic layer runs on the old warehouse right now. Do we migrate it before or after the finance tables? Because the revenue metrics will depend on the finance tables.
+Victor: Good question, and I don't know. Amara, Jonas, can you two figure that out offline?
+Amara: Sure.
+Victor: Let me sum up the not-doing list so it's clear: no full data quality tool, no streaming features this quarter, no dashboard retirements. Everything else we covered has an owner. Thanks everyone, good session.

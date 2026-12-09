@@ -1,0 +1,9 @@
+{"decisions": [
+  {"text": "Include the churn numbers in the board deck"},
+  {"text": "Hold the option pool request until the next board meeting"},
+  {"text": "Leave the new pricing out of the deck"}
+ ],
+ "action_items": [
+  {"task": "Build the runway scenario to reach 24 months", "owner": "Felix", "due": "Friday"},
+  {"task": "Prepare the churn breakdown by segment", "owner": "Isabel", "due": "Monday"}
+ ]}

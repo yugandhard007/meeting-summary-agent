@@ -1,0 +1,11 @@
+{"decisions": [
+  {"text": "Hire Aqua Care for the water tank cleaning"},
+  {"text": "Do not hire a second night watchman for now"},
+  {"text": "Republic Day: flag hoisting at 8 then the children's cultural program, budget 5,000"}
+ ],
+ "action_items": [
+  {"task": "Call Aqua Care and fix a date for tank cleaning", "owner": "Kulkarni", "due": "this week"},
+  {"task": "Design resident parking stickers and bring a sample", "owner": "Farhan", "due": "the next meeting"},
+  {"task": "Get two parking signs made for the gate", "owner": "Iyer", "due": null},
+  {"task": "Coordinate with parents for the Republic Day program", "owner": "Iyer", "due": null}
+ ]}

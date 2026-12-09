@@ -1,0 +1,10 @@
+{"decisions": [
+  {"text": "Tax-service deploys go behind a feature flag from now on"},
+  {"text": "Contract test must not be skipped and becomes blocking in CI"}
+ ],
+ "action_items": [
+  {"task": "Cut the checkout alert window to two minutes", "owner": "Jia", "due": "this week"},
+  {"task": "Fix the flaky contract test and make it blocking in CI", "owner": "Omar", "due": "next Friday"},
+  {"task": "Build a bot that posts every deploy to the incident channel", "owner": "Jia", "due": null},
+  {"task": "Write the incident report and share it with leadership", "owner": "Sam", "due": "Thursday"}
+ ]}

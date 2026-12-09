@@ -1,0 +1,20 @@
+Incident review - checkout outage, 2 Dec
+
+Sam: This is the blameless review for the checkout outage on Tuesday. Forty-two minutes of failed payments. Jia, timeline?
+Jia: At 14:05 we deployed the new tax service. At 14:09 checkout error rate went to 35 percent. The alert fired at 14:20, which is already slow. We rolled back at 14:47.
+Sam: Why did the alert take eleven minutes?
+Jia: The alert needs the error rate above 20 percent for ten minutes straight. That window is too long for checkout.
+Omar: And why did rollback take another twenty-seven minutes?
+Jia: Honestly, we weren't sure it was the tax service at first. We looked at the payment provider for a while.
+Sam: Root cause of the errors themselves?
+Omar: The new tax service returns amounts as strings, the checkout expected numbers. The contract test was skipped because it was marked flaky last month.
+Sam: Okay. Actions. First, the checkout alert window.
+Jia: I'll cut it to two minutes for checkout. I'll ship it this week.
+Sam: Second, the contract test. We can't have it skipped.
+Omar: I'll fix the flaky contract test and make it blocking in CI. Give me until next Friday.
+Sam: Third, deploys. I want every deploy to show in the incident channel automatically, so people can see what changed.
+Omar: That's a small bot. Actually, Jia knows the deploy pipeline better. Jia, can you take that one?
+Jia: Sure, I'll take the deploy bot.
+Sam: Good, so the deploy bot is Jia's. And we're agreed tax-service deploys go behind a feature flag from now on.
+Omar: Agreed.
+Sam: I'll write the incident report and share it with leadership by Thursday.

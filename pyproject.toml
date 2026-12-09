@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meeting-agent"
+version = "0.1.0"
+description = "Grounded meeting-notes agent: decisions and action items with verified quotes, on the Claude API or Amazon Bedrock."
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["anthropic>=2.18", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+aws = ["boto3>=1.35"]
+
+[project.scripts]
+meeting-agent = "meeting_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

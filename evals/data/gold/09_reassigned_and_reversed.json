@@ -1,0 +1,9 @@
+{"decisions": [
+  {"text": "Partner beta on the 10th"},
+  {"text": "Drop the public launch on the 20th; decide the public date after the beta"},
+  {"text": "Use the main brand logo for the portal, no new logo"}
+ ],
+ "action_items": [
+  {"task": "Write the API docs", "owner": "Aisha", "due": "before the 10th"},
+  {"task": "Set up the sandbox key flow for partners", "owner": "Chloe", "due": "this week"}
+ ]}

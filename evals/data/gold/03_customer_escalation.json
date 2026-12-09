@@ -1,0 +1,11 @@
+{"decisions": [
+  {"text": "Offer Halvorsen Logistics one month of credit"},
+  {"text": "Add a check that diffs customer config before and after every migration and blocks on changes"}
+ ],
+ "action_items": [
+  {"task": "Call Halvorsen's ops director and explain what happened", "owner": "Rachel", "due": "today"},
+  {"task": "Re-run the three days of routes and send corrected files to Laura", "owner": "Vikram", "due": "tomorrow noon"},
+  {"task": "Pass the corrected files to the customer with a note", "owner": "Laura", "due": null},
+  {"task": "Write a ticket for the migration config diff check", "owner": "Vikram", "due": "Monday"},
+  {"task": "Check whether other customers were affected by the same migration script", "owner": "Vikram", "due": "before end of day"}
+ ]}

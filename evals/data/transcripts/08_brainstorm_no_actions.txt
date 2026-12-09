@@ -1,0 +1,9 @@
+Leo: This is just a brainstorm, no decisions today. What could we build for the hackathon theme, "AI for small shops"?
+Maya: Maybe a WhatsApp bot that answers stock questions? Like, "do you have size 9 in black".
+Ishaan: Or something that reads handwritten bills and turns them into a ledger. Lots of shops still do paper.
+Leo: I like the bills idea. Though OCR on handwriting is hard.
+Maya: Could be a fun challenge though. We should probably look at what models are good at handwriting these days.
+Ishaan: Another idea, demand forecasting for festival season. Shops always over-order or under-order.
+Leo: That needs data we don't have.
+Maya: True. Maybe we can find some open retail datasets.
+Leo: Good list. No need to pick today, we'll come back to it next time.

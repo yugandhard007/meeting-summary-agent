@@ -1,0 +1,90 @@
+{
+ "decisions": [
+  {
+   "text": "Parallel run of both warehouses for the January close; decommission the old warehouse after reconciliation passes"
+  },
+  {
+   "text": "Event pipeline jobs with no reads in ninety days are switched off, not migrated, with two weeks notice to owners"
+  },
+  {
+   "text": "Add cohort retention and finance-approved revenue metrics to the semantic layer this quarter"
+  },
+  {
+   "text": "Do not retire old dashboards this quarter; add banners pointing to the new version and review usage in April"
+  },
+  {
+   "text": "Feature store builds batch embeddings for search this quarter; streaming features for fraud move to next quarter"
+  },
+  {
+   "text": "No data quality tool this quarter; do lightweight freshness and row count checks instead"
+  },
+  {
+   "text": "Move the finance migration plan from Amara to Lucas"
+  }
+ ],
+ "action_items": [
+  {
+   "task": "Write the finance tables migration plan with the parallel run and a named finance reviewer, and share it with Pedro",
+   "owner": "Lucas",
+   "due": "the 20th"
+  },
+  {
+   "task": "Run the query log analysis and send the list of candidate jobs to switch off",
+   "owner": "Amara",
+   "due": "the end of next week"
+  },
+  {
+   "task": "Set up a session with finance to agree revenue metric definitions",
+   "owner": "Jonas",
+   "due": "the first week of January"
+  },
+  {
+   "task": "Put a banner on each old dashboard pointing to the new version",
+   "owner": "Jonas",
+   "due": null
+  },
+  {
+   "task": "Tell the fraud team lead that streaming features move to next quarter",
+   "owner": "Keiko",
+   "due": "this week"
+  },
+  {
+   "task": "Build daily batch embeddings for search in the feature store",
+   "owner": "Keiko",
+   "due": "the end of January"
+  },
+  {
+   "task": "Build freshness and row count checks on the top twenty tables with Slack alerts",
+   "owner": "Jonas",
+   "due": "end of February"
+  },
+  {
+   "task": "Set per-user and per-service-account query cost limits on the new warehouse",
+   "owner": "Amara",
+   "due": "next week"
+  },
+  {
+   "task": "Fix the marketing attribution notebook with a date partition filter",
+   "owner": "Jonas",
+   "due": "this week"
+  },
+  {
+   "task": "Prepare the cloud cost forecast for this quarter including the parallel run",
+   "owner": "Victor",
+   "due": "the 22nd"
+  },
+  {
+   "task": "Tell Lucas he owns the finance migration plan",
+   "owner": "Victor",
+   "due": "today"
+  },
+  {
+   "task": "Decide whether to migrate the semantic layer before or after the finance tables",
+   "owner": [
+    "Amara",
+    "Jonas"
+   ],
+   "due": null
+  }
+ ]
+}

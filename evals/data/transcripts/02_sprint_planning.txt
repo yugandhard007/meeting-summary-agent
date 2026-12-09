@@ -1,0 +1,16 @@
+Priya: Morning all. Sprint 14 planning. We have about forty points of capacity, Kabir is out on Thursday and Friday.
+Kabir: Yes, sorry, family wedding.
+Priya: No problem. Top of the backlog is the Stripe webhook retries. Tom, you looked at it?
+Tom: Yeah. Right now if our server is down when Stripe calls, we lose the event. I want to add an idempotent queue. It's about eight points.
+Priya: Okay, that's in. Next is the onboarding checklist redesign.
+Nina: Design is ready. I can build the front end, but I need the new endpoint for checklist progress.
+Kabir: I'll build that endpoint on Monday, before I leave. It's small.
+Nina: Great, then I'll pick up the front end from Tuesday.
+Priya: Then the CSV export bug. Customers with more than ten thousand rows get a timeout.
+Tom: We should stream it instead of building the file in memory. But honestly I can't take it this sprint with the webhooks.
+Priya: Okay. Let's leave the CSV export for next sprint then. I'll tell the two customers who reported it.
+Nina: What about the dark mode request? Sales keeps asking.
+Priya: Not this quarter. We said no to dark mode in the roadmap review and nothing has changed.
+Kabir: One thing, our staging database is almost out of disk. Someone needs to clean it up.
+Tom: I'll do that today, it's ten minutes.
+Priya: Thanks. So the sprint is webhook retries, the checklist endpoint and front end, and the staging cleanup. Demo is Friday the 19th. Let's go.

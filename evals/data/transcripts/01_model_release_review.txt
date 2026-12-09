@@ -1,0 +1,21 @@
+Model release review - fraud scoring v3
+Attendees: Meera (ML lead), Arjun (ML engineer), Sofia (product), Daniel (risk)
+
+Meera: Okay, let's start. The question today is whether fraud scoring v3 goes to production next week. Arjun, numbers first.
+Arjun: On the October hold-out, v3 gets recall of 0.81 at the same alert volume, versus 0.74 for v2. Precision is basically flat.
+Daniel: That's a good jump. What about the new merchant categories? Last time those were where we got burned.
+Arjun: That's the weak spot. On merchants onboarded after August, recall drops to 0.62. There just isn't much labelled data for them yet.
+Sofia: Can we ship anyway and keep v2 for the new merchants?
+Meera: I'd rather not run two models in parallel, the routing logic is a source of bugs. How about we ship v3 for everyone but lower the alert threshold for new merchants?
+Daniel: I can live with that if the extra alerts stay under what my team can review. We can handle maybe two hundred more a day.
+Arjun: I'll simulate the lower threshold on last month's traffic and check the alert count. I can have that by Wednesday.
+Meera: Good. Then the decision is: v3 ships to everyone, with a lower threshold for merchants onboarded after August, as long as Arjun's simulation stays under two hundred extra alerts a day.
+Daniel: Agreed.
+Sofia: Agreed. I'll update the release note for the merchant team so they know why their alert numbers might move.
+Meera: Thanks. Daniel, one more thing, we still don't have the label delay figures from your side. How long between a transaction and a confirmed fraud label?
+Daniel: Honestly I don't know, it depends on chargebacks. I'll pull the numbers from the case system and send them to you before the release meeting.
+Meera: Perfect. Last point, monitoring. I'll set up the drift dashboard for v3 before go-live, same as we had for v2.
+Arjun: Do we want a rollback plan written down?
+Meera: Yes, good call. Arjun, can you write the rollback runbook? Keep it short.
+Arjun: Sure, I'll do it alongside the simulation.
+Meera: Great. Release target stays Tuesday next week. Thanks everyone.

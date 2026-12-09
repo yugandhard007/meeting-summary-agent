@@ -1,0 +1,16 @@
+Chloe: Quick sync on the partner portal launch. First, the API docs. Ben, you said you'd write them?
+Ben: I did, but I'm now on the billing migration full time. I can't do the docs anymore.
+Chloe: Okay. Aisha, could you take over the API docs from Ben?
+Aisha: Yes, I'll take the docs. When do you need them?
+Chloe: Before the partner beta on the 10th.
+Aisha: Fine, I'll have them before the 10th.
+Chloe: Second, launch date. We said the 10th for the beta. I'd like to also do a public launch on the 20th.
+Ben: I think the 20th is too early. We'll have only ten days of beta feedback.
+Aisha: Agree with Ben.
+Chloe: Fair. Let's drop the public launch on the 20th and decide the public date after the beta.
+Ben: Good.
+Chloe: Third, the logo for the portal. I was going to ask design to do a new one.
+Aisha: Do we need a new one? We can just use the main brand logo.
+Chloe: You're right, let's not spend time on that. Main logo it is.
+Ben: One request. Partners will ask for sandbox keys. Someone has to set up the sandbox key flow.
+Chloe: I'll set it up myself this week.

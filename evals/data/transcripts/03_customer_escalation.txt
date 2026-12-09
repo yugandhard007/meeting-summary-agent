@@ -1,0 +1,20 @@
+[00:00:04] Rachel: Thanks for joining on short notice. Halvorsen Logistics escalated this morning. Their route optimisation results were wrong for three days.
+[00:00:15] Vikram: I looked at it. A config change on the 3rd switched their distance unit from kilometres to miles. Every route cost was off by a factor of 1.6.
+[00:00:31] Rachel: Who made the change?
+[00:00:34] Vikram: It came from our side, a migration script. Not them.
+[00:00:40] Laura: So we owe them a proper explanation. They're up for renewal in January, this matters.
+[00:00:47] Rachel: Agreed. I'll call their ops director today and walk her through what happened.
+[00:00:55] Laura: Should we offer a credit?
+[00:00:58] Rachel: Yes. Let's offer one month of credit. I'm fine approving that.
+[00:01:05] Vikram: On the technical side, I've already reverted the unit. But we should re-run the three days of routes so they have correct numbers.
+[00:01:14] Rachel: Can you do that?
+[00:01:16] Vikram: Yes, I'll re-run them and send the corrected files to Laura by tomorrow noon.
+[00:01:24] Laura: And I'll pass them on to the customer with a short note.
+[00:01:29] Rachel: We also need to make sure a migration can't silently change customer settings again.
+[00:01:35] Vikram: We could add a check that diffs customer config before and after every migration and blocks if something changes.
+[00:01:42] Rachel: Let's do that. Vikram, write it up as a ticket and we'll prioritise it on Monday.
+[00:01:48] Vikram: Will do.
+[00:01:50] Laura: Do we know if any other customers were hit by the same script?
+[00:01:54] Vikram: Not yet. That's a good question, I haven't checked.
+[00:01:58] Rachel: Let's find out before end of day. Vikram, that's first priority, before the re-run.
+[00:02:04] Vikram: Understood.

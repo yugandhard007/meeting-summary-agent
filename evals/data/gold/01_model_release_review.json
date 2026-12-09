@@ -1,0 +1,12 @@
+{"decisions": [
+  {"text": "Ship fraud scoring v3 to everyone with a lower alert threshold for merchants onboarded after August, provided the simulation stays under 200 extra alerts a day"},
+  {"text": "Do not run v2 and v3 in parallel"},
+  {"text": "Release target stays Tuesday next week"}
+ ],
+ "action_items": [
+  {"task": "Simulate the lower threshold on last month's traffic and check the alert count", "owner": "Arjun", "due": "Wednesday"},
+  {"task": "Update the release note for the merchant team", "owner": "Sofia", "due": null},
+  {"task": "Pull label delay numbers from the case system and send them to Meera", "owner": "Daniel", "due": "before the release meeting"},
+  {"task": "Set up the drift dashboard for v3", "owner": "Meera", "due": "before go-live"},
+  {"task": "Write the rollback runbook", "owner": "Arjun", "due": null}
+ ]}

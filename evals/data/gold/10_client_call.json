@@ -1,0 +1,8 @@
+{"decisions": [
+  {"text": "Extend the document extraction pilot by two months at the same price"}
+ ],
+ "action_items": [
+  {"task": "Send fifty multi-page purchase order samples", "owner": "Martin", "due": "next Wednesday"},
+  {"task": "Send the contract amendment", "owner": "Elena", "due": "tomorrow"},
+  {"task": "Confirm document storage location with infra and reply in writing", "owner": "Yugo", "due": "Friday"}
+ ]}

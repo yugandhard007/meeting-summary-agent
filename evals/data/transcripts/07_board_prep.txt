@@ -1,0 +1,13 @@
+Hannah: We have the board meeting on the 18th. I want the deck locked by the 15th. Let's go through it.
+Felix: Revenue slide is ready. We closed the quarter at 2.4 million ARR, up 18 percent.
+Hannah: Good. Burn?
+Felix: Burn went up to 310 thousand a month because of the two new hires. Runway is 19 months.
+Hannah: The board will ask about runway. I want a slide with the plan to get to 24 months.
+Felix: I'll build that scenario, cutting the paid tools and delaying the third sales hire. I'll have it Friday.
+Isabel: Should we include the churn numbers? They're not great this quarter.
+Hannah: Yes, we include them. Hiding them would be worse. Isabel, prepare the churn breakdown by segment.
+Isabel: Okay, by Monday.
+Felix: Do we ask for the option pool increase at this meeting?
+Hannah: No. We hold the option pool request until the next board meeting, after the new hires are in.
+Isabel: What about the new pricing? It's not launched yet.
+Hannah: Leave pricing out of the deck. We present it when we have results.

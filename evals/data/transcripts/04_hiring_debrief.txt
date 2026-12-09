@@ -1,0 +1,14 @@
+Ananya: Let's debrief on the backend candidate, Marco. I'll go round. Ravi?
+Ravi: Strong on system design. He designed the rate limiter well and asked good questions about failure modes. Coding was okay, a bit slow.
+Ananya: Grace?
+Grace: I had the coding round. He solved it, but needed two hints. I'd say lean hire.
+Ananya: I had the values interview and he was great. Clear communicator, owned his mistakes in the examples he gave.
+Ravi: So overall I'd say hire. The coding speed is trainable.
+Grace: I'm fine with hire, not a strong hire.
+Ananya: Okay, decision is hire at senior level one, not senior two. His design is strong but the coding doesn't support senior two.
+Ravi: Makes sense.
+Ananya: I'll send the recommendation to the hiring manager today. Grace, could you write up your coding notes in the system? They're missing.
+Grace: Yes, I'll add them this afternoon.
+Ananya: Then the second candidate, Lena, withdrew yesterday, so nothing to discuss there.
+Ravi: Should we reopen the sourcing for a second backend hire?
+Ananya: Let's wait until Marco accepts or declines. No point reopening now.

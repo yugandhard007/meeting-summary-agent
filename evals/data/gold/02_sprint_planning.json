@@ -1,0 +1,12 @@
+{"decisions": [
+  {"text": "Webhook retries with an idempotent queue are in the sprint"},
+  {"text": "CSV export bug moves to next sprint"},
+  {"text": "No dark mode this quarter"}
+ ],
+ "action_items": [
+  {"task": "Add an idempotent queue for Stripe webhook retries", "owner": "Tom", "due": null},
+  {"task": "Build the checklist progress endpoint", "owner": "Kabir", "due": "Monday"},
+  {"task": "Build the onboarding checklist front end", "owner": "Nina", "due": null},
+  {"task": "Tell the two customers who reported the CSV export bug", "owner": "Priya", "due": null},
+  {"task": "Clean up the staging database disk", "owner": "Tom", "due": "today"}
+ ]}

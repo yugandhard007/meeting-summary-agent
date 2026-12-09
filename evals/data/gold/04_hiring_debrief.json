@@ -1,0 +1,8 @@
+{"decisions": [
+  {"text": "Hire Marco at senior level one, not senior two"},
+  {"text": "Wait for Marco's answer before reopening sourcing for a second backend hire"}
+ ],
+ "action_items": [
+  {"task": "Send the hiring recommendation to the hiring manager", "owner": "Ananya", "due": "today"},
+  {"task": "Write up coding interview notes in the system", "owner": "Grace", "due": "this afternoon"}
+ ]}

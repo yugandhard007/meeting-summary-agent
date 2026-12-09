@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.500
+<v Martin>Thanks for making time. We'd like to talk about extending the document extraction pilot.</v>
+
+2
+00:00:08.000 --> 00:00:16.000
+<v Yugo>Sure. Results so far: 94 percent field accuracy on invoices, 81 percent on purchase orders.</v>
+
+3
+00:00:16.500 --> 00:00:24.000
+<v Martin>Purchase orders are the problem. Our team still corrects too many of them by hand.</v>
+
+4
+00:00:24.500 --> 00:00:34.000
+<v Yugo>Most errors are on line items in multi-page orders. If you can share fifty more multi-page samples, we can fine-tune for that layout.</v>
+
+5
+00:00:34.500 --> 00:00:40.000
+<v Martin>I can get you those. I'll send the fifty samples by next Wednesday.</v>
+
+6
+00:00:40.500 --> 00:00:48.000
+<v Elena>From the commercial side, we're happy to extend the pilot by two months at the same price.</v>
+
+7
+00:00:48.500 --> 00:00:54.000
+<v Martin>That works for us. Let's extend by two months.</v>
+
+8
+00:00:54.500 --> 00:01:02.000
+<v Elena>Great. I'll send the contract amendment tomorrow.</v>
+
+9
+00:01:02.500 --> 00:01:12.000
+<v Martin>One more thing. Our security team wants to know where the documents are stored. Is it in the EU?</v>
+
+10
+00:01:12.500 --> 00:01:20.000
+<v Yugo>I believe it's Frankfurt, but let me confirm with our infra team and get back to you in writing by Friday.</v>

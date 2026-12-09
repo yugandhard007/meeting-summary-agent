@@ -1,0 +1,9 @@
+{"decisions": [
+  {"text": "Stop static posts; use only reels and stories in the next campaign"},
+  {"text": "Move twenty percent of the Instagram budget to Google search for the winter sale"}
+ ],
+ "action_items": [
+  {"task": "Rework the winter sale media plan with the new budget split and share it", "owner": "Simran", "due": "Thursday"},
+  {"task": "Follow up with the agency for influencer reach numbers", "owner": "Rohit", "due": "today"},
+  {"task": "Raise the slow mobile landing page with the tech team lead and get an owner assigned", "owner": "Neha", "due": null}
+ ]}

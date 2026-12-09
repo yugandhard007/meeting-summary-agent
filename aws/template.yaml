@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Meeting notes agent - HTTP API + S3 trigger -> Lambda -> Claude on Amazon Bedrock
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: anthropic.claude-opus-5-5
+  Effort:
+    Type: String
+    Default: low
+    AllowedValues: [low, medium, high]
+
+Resources:
+  NotesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+
+  SummaryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: build/
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.13
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 300            # S3 path can take longer than the 30 s API limit
+      Environment:
+        Variables:
+          OUTPUT_BUCKET: !Ref NotesBucket
+          MEETING_AGENT_BEDROCK_MODEL: !Ref ModelId
+          EFFORT: !Ref Effort
+      Policies:
+        - arn:aws:iam::aws:policy/AmazonBedrockMantleInferenceAccess
+        - S3CrudPolicy:
+            BucketName: !Ref NotesBucket
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            Path: /summaries
+            Method: POST
+        Upload:
+          Type: S3
+          Properties:
+            Bucket: !Ref NotesBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - {Name: prefix, Value: incoming/}
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/summaries"
+  Bucket:
+    Value: !Ref NotesBucket
