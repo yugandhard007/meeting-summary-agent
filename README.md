@@ -2,6 +2,10 @@
 
 Turns a meeting transcript into notes a team can act on: decisions, action items with owner and deadline, and open questions. Every decision and action item carries a verbatim quote from the transcript, and a deterministic check confirms the quote was really said before the item is kept. Runs locally against the Claude API or serverless on AWS (Lambda + Claude on Amazon Bedrock).
 
+**Demo** (live run: a meeting where tasks are reassigned and a decision is reversed, then a follow-up question; recorded with Claude): [full video with captions](assets/demo.mp4)
+
+![Demo](assets/demo.gif)
+
 **Why the quote check matters:** a plain "summarise this meeting" prompt writes fluent action items, but it also invents owners, keeps tasks that were later reassigned, and turns "we should look into…" into commitments. Those mistakes are hard to spot in a summary. Here, the model has to point at the line it used, and anything it can't support is sent back for one repair round and then removed.
 
 ## Architecture
