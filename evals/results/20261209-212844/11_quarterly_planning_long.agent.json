@@ -1,0 +1,244 @@
+{
+  "result": {
+    "notes": {
+      "title": "Q1 Planning - Data Platform Team",
+      "summary": [
+        "Warehouse migration is ~60% done; finance tables will get a parallel run over the January close, then the old warehouse (~18k/month) is decommissioned after reconciliation passes.",
+        "Unused event pipelines (no reads in 90 days) will be switched off instead of migrated, with two weeks notice to owners.",
+        "Self-serve analytics: cohort retention and finance-approved revenue metrics will be added to the semantic layer; old dashboards get banners rather than being retired this quarter.",
+        "Feature store will deliver batch embeddings for search this quarter; streaming features for fraud move to next quarter with Amara's team helping.",
+        "Data team spent 112% of cloud budget last quarter; query cost limits, a notebook fix and a forecast including the parallel run are planned.",
+        "Not doing this quarter: full data quality tool, streaming features, dashboard retirements; Jonas will build lightweight data quality checks instead."
+      ],
+      "decisions": [
+        {
+          "decision": "Finance tables get a parallel run for the January close, and the old warehouse is decommissioned right after reconciliation passes.",
+          "evidence": "the plan is a parallel run for the January close, and we decommission the old warehouse right after the reconciliation passes"
+        },
+        {
+          "decision": "Anything with no reads in ninety days is switched off rather than migrated, with two weeks notice to owners.",
+          "evidence": "Anything with no reads in ninety days gets switched off, not migrated. We give owners two weeks notice"
+        },
+        {
+          "decision": "No old dashboards are retired this quarter; banners pointing to the new version are added instead, with usage reviewed in April.",
+          "evidence": "Let's not retire anything this quarter. Instead, put a banner on each old dashboard that points to the new version"
+        },
+        {
+          "decision": "The feature store builds batch embeddings for search this quarter; streaming features for fraud move to next quarter.",
+          "evidence": "This quarter, the feature store does batch embeddings for search, because it's smaller and unblocks a team now."
+        },
+        {
+          "decision": "No data quality tool is bought this quarter; Jonas's lightweight checks are done instead.",
+          "evidence": "we're not buying a data quality tool this quarter, we're doing Jonas's lightweight checks"
+        },
+        {
+          "decision": "The finance migration plan moves to Lucas, with Amara as engineering reviewer.",
+          "evidence": "Let's move the finance migration plan to Lucas on your team."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Write the finance migration plan with the parallel run and a named finance reviewer, and share it with Pedro.",
+          "owner": "Lucas",
+          "due": "the 20th",
+          "evidence": "Let's move the finance migration plan to Lucas on your team."
+        },
+        {
+          "task": "Tell Lucas about the finance migration plan reassignment.",
+          "owner": "Victor",
+          "due": "today",
+          "evidence": "I'll let Lucas know myself today, so it doesn't come as a surprise."
+        },
+        {
+          "task": "Run the query log analysis and send the list of candidate jobs to switch off to the team.",
+          "owner": "Amara",
+          "due": "the end of next week",
+          "evidence": "I'll run the query log analysis and send the list of candidate jobs to the team by the end of next week."
+        },
+        {
+          "task": "Set up a session with Pedro's team to agree on revenue metric definitions.",
+          "owner": "Jonas",
+          "due": "the first week of January",
+          "evidence": "I'll need a session with Pedro's team to agree on the definitions. I'll set that up in the first week of January."
+        },
+        {
+          "task": "Add cohort retention and finance-approved revenue metrics to the semantic layer.",
+          "owner": "Jonas",
+          "due": "this quarter",
+          "evidence": "Jonas, you add cohort retention and the finance-approved revenue metrics to the semantic layer this quarter."
+        },
+        {
+          "task": "Put banners on old dashboards pointing to the new versions.",
+          "owner": "Jonas",
+          "due": null,
+          "evidence": "Okay, banners instead of retiring. I can do that, it's a small job."
+        },
+        {
+          "task": "Tell the fraud team lead that streaming features move to next quarter as a firm commitment.",
+          "owner": "Keiko",
+          "due": "this week",
+          "evidence": "Will do. I'll talk to their lead this week."
+        },
+        {
+          "task": "Build batch embeddings for search in the feature store with Tariq.",
+          "owner": "Keiko",
+          "due": "the end of January",
+          "evidence": "I'll build it with Tariq from my team. We'll aim to have it in production by the end of January."
+        },
+        {
+          "task": "Build freshness and row count checks on the top twenty tables.",
+          "owner": "Jonas",
+          "due": "end of February",
+          "evidence": "I'll have freshness and row count checks on the top twenty tables by end of February."
+        },
+        {
+          "task": "Set per-user and per-service-account query cost limits on the new warehouse, starting at 500 dollars per query.",
+          "owner": "Amara",
+          "due": "next week",
+          "evidence": "I'll set them up next week, starting with a limit of 500 dollars per query, and we tune from there."
+        },
+        {
+          "task": "Fix the marketing attribution notebook with a date partition filter.",
+          "owner": "Jonas",
+          "due": "this week",
+          "evidence": "I'll fix the notebook with them, it just needs a date partition filter. I'll do it this week."
+        },
+        {
+          "task": "Produce the quarterly cost forecast including the parallel run.",
+          "owner": "Victor",
+          "due": "the 22nd",
+          "evidence": "I'll do the forecast myself, I need to understand the numbers anyway. Pedro, you'll have it by the 22nd."
+        },
+        {
+          "task": "Figure out whether to migrate the semantic layer before or after the finance tables.",
+          "owner": "Amara",
+          "due": null,
+          "evidence": "Amara, Jonas, can you two figure that out offline?"
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Should the semantic layer be migrated before or after the finance tables, given revenue metrics depend on them?",
+          "evidence": "Do we migrate it before or after the finance tables? Because the revenue metrics will depend on the finance tables."
+        },
+        {
+          "question": "Risk: finance model numbers may move during migration and affect the monthly close.",
+          "evidence": "The biggest risk is the finance models, because they feed the monthly close"
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 5015,
+      "output_tokens": 2009,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 5015,
+          "output_tokens": 2009,
+          "seconds": 22.5
+        }
+      ]
+    },
+    "seconds": 22.51
+  },
+  "score": {
+    "actions": {
+      "tp": 13,
+      "pred": 13,
+      "gold": 13,
+      "owner_correct": 13,
+      "due_correct": 11,
+      "due_gold": 11
+    },
+    "decisions": {
+      "tp": 6,
+      "pred": 6,
+      "gold": 7
+    },
+    "rows": [
+      {
+        "pred": "Fix the marketing attribution notebook with a date partition filter.",
+        "gold": "Fix the marketing attribution notebook with a date partition filter",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Put banners on old dashboards pointing to the new versions.",
+        "gold": "Put a banner on each old dashboard pointing to the new version",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Add cohort retention and finance-approved revenue metrics to the semantic layer.",
+        "gold": "Add cohort retention and finance-approved revenue metrics to the semantic layer",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Run the query log analysis and send the list of candidate jobs to switch off to the team.",
+        "gold": "Run the query log analysis and send the list of candidate jobs to switch off",
+        "sim": 0.95,
+        "owner_ok": true
+      },
+      {
+        "pred": "Write the finance migration plan with the parallel run and a named finance reviewer, and share it with Pedro.",
+        "gold": "Write the finance tables migration plan with the parallel run and a named finance reviewer, and share it with Pedro",
+        "sim": 0.95,
+        "owner_ok": true
+      },
+      {
+        "pred": "Build freshness and row count checks on the top twenty tables.",
+        "gold": "Build freshness and row count checks on the top twenty tables with Slack alerts",
+        "sim": 0.89,
+        "owner_ok": true
+      },
+      {
+        "pred": "Tell the fraud team lead that streaming features move to next quarter as a firm commitment.",
+        "gold": "Tell the fraud team lead that streaming features move to next quarter",
+        "sim": 0.89,
+        "owner_ok": true
+      },
+      {
+        "pred": "Figure out whether to migrate the semantic layer before or after the finance tables.",
+        "gold": "Decide whether to migrate the semantic layer before or after the finance tables",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Set per-user and per-service-account query cost limits on the new warehouse, starting at 500 dollars per query.",
+        "gold": "Set per-user and per-service-account query cost limits on the new warehouse",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Build batch embeddings for search in the feature store with Tariq.",
+        "gold": "Build daily batch embeddings for search in the feature store",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Tell Lucas about the finance migration plan reassignment.",
+        "gold": "Tell Lucas he owns the finance migration plan",
+        "sim": 0.83,
+        "owner_ok": true
+      },
+      {
+        "pred": "Set up a session with Pedro's team to agree on revenue metric definitions.",
+        "gold": "Set up a session with finance to agree revenue metric definitions",
+        "sim": 0.75,
+        "owner_ok": true
+      },
+      {
+        "pred": "Produce the quarterly cost forecast including the parallel run.",
+        "gold": "Prepare the cloud cost forecast for this quarter including the parallel run",
+        "sim": 0.67,
+        "owner_ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "result": {
+    "notes": {
+      "title": "Board Deck Preparation",
+      "summary": [
+        "The board meeting is on the 18th and the deck must be locked by the 15th.",
+        "The quarter closed at 2.4 million ARR, up 18 percent. The revenue slide is ready.",
+        "Burn rose to 310 thousand a month because of two new hires, giving 19 months of runway. A plan to reach 24 months will be added.",
+        "Churn numbers will be included despite a weak quarter, with a breakdown by segment.",
+        "The option pool request is held until the next board meeting, and pricing is left out of the deck."
+      ],
+      "decisions": [
+        {
+          "decision": "Churn numbers will be included in the board deck.",
+          "evidence": "Yes, we include them. Hiding them would be worse."
+        },
+        {
+          "decision": "The option pool increase request is held until the next board meeting, after the new hires are in.",
+          "evidence": "We hold the option pool request until the next board meeting, after the new hires are in."
+        },
+        {
+          "decision": "New pricing is left out of the deck until there are results.",
+          "evidence": "Leave pricing out of the deck. We present it when we have results."
+        },
+        {
+          "decision": "The deck must be locked by the 15th.",
+          "evidence": "I want the deck locked by the 15th."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Build a runway scenario to reach 24 months by cutting paid tools and delaying the third sales hire.",
+          "owner": "Felix",
+          "due": "Friday",
+          "evidence": "I'll build that scenario, cutting the paid tools and delaying the third sales hire. I'll have it Friday."
+        },
+        {
+          "task": "Prepare the churn breakdown by segment.",
+          "owner": "Isabel",
+          "due": "Monday",
+          "evidence": "Hiding them would be worse. Isabel, prepare the churn breakdown by segment."
+        }
+      ],
+      "open_questions": []
+    },
+    "dropped": [],
+    "repaired": true,
+    "chunks": 1,
+    "issues_before_repair": 1,
+    "usage": {
+      "calls": 2,
+      "input_tokens": 5024,
+      "output_tokens": 1128,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2127,
+          "output_tokens": 554,
+          "seconds": 5.74
+        },
+        {
+          "step": "repair",
+          "input_tokens": 2897,
+          "output_tokens": 574,
+          "seconds": 7.07
+        }
+      ]
+    },
+    "seconds": 12.81
+  },
+  "score": {
+    "actions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2,
+      "owner_correct": 2,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 3,
+      "pred": 4,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Prepare the churn breakdown by segment.",
+        "gold": "Prepare the churn breakdown by segment",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Build a runway scenario to reach 24 months by cutting paid tools and delaying the third sales hire.",
+        "gold": "Build the runway scenario to reach 24 months",
+        "sim": 0.63,
+        "owner_ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "text": "**Key updates**\n- Diwali campaign performed well overall, but Instagram underperformed.\n- Instagram CTR was 0.6% against a 1.2% target.\n- Reels got almost double the results of static posts.\n- Static creative used about 30% of the budget with little return.\n- Google Search was the best channel, with the lowest cost per lead (₹180).\n- Influencer reach numbers are still pending from the agency.\n- The landing page is slow on mobile, with a 70% mobile bounce rate.\n- The landing page has had no clear owner since Karan left.\n\n**Decisions**\n- Stop static posts from the next campaign. Use only Reels and Stories.\n- Move 20% of the Instagram budget to Google Search for the winter sale (final).\n\n**Action items**\n- **Simran:** Rework the winter sale media plan with the new budget split and share it by Thursday.\n- **Rohit:** Call the agency today about the missing influencer reach numbers.\n- **Neha:** Raise the landing page issue with the tech team lead and get an owner assigned.",
+  "score": {
+    "actions": {
+      "tp": 3,
+      "pred": 3,
+      "gold": 3,
+      "owner_correct": 3,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Simran: Rework the winter sale media plan with the new budget split and share it by Thursday.",
+        "gold": "Rework the winter sale media plan with the new budget split and share it",
+        "sim": 0.89,
+        "owner_ok": true
+      },
+      {
+        "pred": "Neha: Raise the landing page issue with the tech team lead and get an owner assigned.",
+        "gold": "Raise the slow mobile landing page with the tech team lead and get an owner assigned",
+        "sim": 0.8,
+        "owner_ok": true
+      },
+      {
+        "pred": "Rohit: Call the agency today about the missing influencer reach numbers.",
+        "gold": "Follow up with the agency for influencer reach numbers",
+        "sim": 0.62,
+        "owner_ok": true
+      }
+    ]
+  }
+}

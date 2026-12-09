@@ -1,0 +1,36 @@
+{
+  "text": "**Key updates**\n- Board meeting is on the 18th, and the deck must be locked by the 15th.\n- The quarter closed at $2.4M ARR, up 18%. The revenue slide is ready.\n- Monthly burn rose to $310K because of two new hires.\n- Runway is 19 months.\n- Churn numbers were weak this quarter.\n\n**Decisions**\n- Add a slide showing the plan to extend runway to 24 months.\n- Include churn numbers in the deck rather than leave them out.\n- Hold the option pool increase request until the next board meeting, after the new hires are in.\n- Leave new pricing out of the deck and present it once there are results.\n\n**Action items**\n- **Felix:** Build the 24-month runway scenario (cut paid tools, delay the third sales hire) by Friday.\n- **Isabel:** Prepare the churn breakdown by segment by Monday.\n- **Hannah:** Lock the board deck by the 15th.",
+  "score": {
+    "actions": {
+      "tp": 2,
+      "pred": 3,
+      "gold": 2,
+      "owner_correct": 2,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 3,
+      "pred": 4,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Isabel: Prepare the churn breakdown by segment by Monday.",
+        "gold": "Prepare the churn breakdown by segment",
+        "sim": 0.8,
+        "owner_ok": true
+      },
+      {
+        "pred": "Felix: Build the 24-month runway scenario (cut paid tools, delay the third sales hire) by Friday.",
+        "gold": "Build the runway scenario to reach 24 months",
+        "sim": 0.5,
+        "owner_ok": true
+      },
+      {
+        "pred": "Hannah: Lock the board deck by the 15th.",
+        "gold": null
+      }
+    ]
+  }
+}

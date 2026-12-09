@@ -1,0 +1,50 @@
+{
+  "text": "**Key updates**\n- Halvorsen Logistics escalated: their route optimisation results were wrong for three days.\n- Cause: a migration script on our side, run on the 3rd, switched their distance unit from kilometres to miles. Route costs were off by a factor of about 1.6.\n- Vikram has already reverted the unit setting.\n- We don't yet know whether other customers were affected by the same script.\n- Halvorsen is up for renewal in January, so the relationship is sensitive.\n\n**Decisions**\n- Offer Halvorsen one month of credit (approved by Rachel).\n- Re-run the three affected days of routes and send corrected results to the customer.\n- Add a safeguard that compares customer config before and after every migration and blocks the migration if anything changes. It will be prioritised on Monday.\n- Checking for other affected customers comes first, before the re-run.\n\n**Action items**\n- **Rachel:** Call Halvorsen's ops director today to explain what happened and offer the credit.\n- **Vikram:** Check whether other customers were hit by the script, by end of day (top priority).\n- **Vikram:** Re-run the three days of routes and send corrected files to Laura by tomorrow noon.\n- **Laura:** Forward the corrected files to Halvorsen with a short note.\n- **Vikram:** Write a ticket for the migration config-diff check, ready for prioritisation on Monday.",
+  "score": {
+    "actions": {
+      "tp": 5,
+      "pred": 5,
+      "gold": 5,
+      "owner_correct": 5,
+      "due_correct": 3,
+      "due_gold": 4
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 4,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Vikram: Re-run the three days of routes and send corrected files to Laura by tomorrow noon.",
+        "gold": "Re-run the three days of routes and send corrected files to Laura",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Rachel: Call Halvorsen's ops director today to explain what happened and offer the credit.",
+        "gold": "Call Halvorsen's ops director and explain what happened",
+        "sim": 0.8,
+        "owner_ok": true
+      },
+      {
+        "pred": "Vikram: Write a ticket for the migration config-diff check, ready for prioritisation on Monday.",
+        "gold": "Write a ticket for the migration config diff check",
+        "sim": 0.75,
+        "owner_ok": true
+      },
+      {
+        "pred": "Vikram: Check whether other customers were hit by the script, by end of day (top priority).",
+        "gold": "Check whether other customers were affected by the same migration script",
+        "sim": 0.56,
+        "owner_ok": true
+      },
+      {
+        "pred": "Laura: Forward the corrected files to Halvorsen with a short note.",
+        "gold": "Pass the corrected files to the customer with a note",
+        "sim": 0.5,
+        "owner_ok": true
+      }
+    ]
+  }
+}

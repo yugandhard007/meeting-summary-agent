@@ -47,6 +47,42 @@ def aggregate(scores: list[dict]) -> dict:
     }
 
 
+def write_summary(out: Path, systems: dict, meta: dict, config: dict, cost_override: dict | None = None) -> str:
+    n = config["meetings"]
+    summary = {k: aggregate(v) for k, v in systems.items()}
+    for k in summary:
+        mm = meta[k]
+        summary[k]["cost_usd"] = (cost_override or {}).get(k, price(config["model"], mm["in"], mm["out"]))
+        summary[k]["mean_seconds"] = mm["secs"] / n
+        summary[k]["llm_calls"] = mm["calls"]
+        if k == "agent":
+            summary[k]["meetings_repaired"] = mm["repaired"]
+            summary[k]["items_dropped_by_grounding"] = mm["dropped"]
+    summary["config"] = config
+    (out / "summary.json").write_text(json.dumps(summary, indent=2))
+
+    def pct(x):
+        return f"{100 * x:.0f}%"
+    rows = ["| Metric | " + " | ".join(systems) + " |", "|---|" + "---|" * len(systems)]
+    metrics = [("Action items precision", lambda s: pct(s["action_items"]["precision"])),
+               ("Action items recall", lambda s: pct(s["action_items"]["recall"])),
+               ("Action items F1", lambda s: pct(s["action_items"]["f1"])),
+               ("Owner correct (matched items)", lambda s: pct(s["owner_accuracy"])),
+               ("Due date correct (matched items)", lambda s: pct(s["due_accuracy"])),
+               ("Decisions precision", lambda s: pct(s["decisions"]["precision"])),
+               ("Decisions recall", lambda s: pct(s["decisions"]["recall"])),
+               ("Mean seconds per meeting", lambda s: f"{s['mean_seconds']:.1f}"),
+               ("Total cost (USD)", lambda s: "n/a" if s["cost_usd"] is None else f"{s['cost_usd']:.3f}")]
+    for name, fn in metrics:
+        rows.append(f"| {name} | " + " | ".join(fn(summary[k]) for k in systems) + " |")
+    md = "\n".join(rows)
+    md += f"\n\nConfig: {json.dumps(config)}\n"
+    md += (f"\nAgent: {meta['agent']['repaired']} meeting(s) needed a repair round; "
+           f"{meta['agent']['dropped']} item(s) dropped by the grounding check.\n")
+    (out / "summary.md").write_text(md)
+    return md
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", default="anthropic", choices=["anthropic", "bedrock"])
@@ -99,42 +135,13 @@ def main() -> int:
             systems["baseline"].append(bsc)
             b = meta["baseline"]
             b["in"] += bl.usage.input_tokens; b["out"] += bl.usage.output_tokens; b["secs"] += secs; b["calls"] += 1
-            (out / f"{f.stem}.baseline.json").write_text(json.dumps({"text": text, "score": bsc}, indent=2, ensure_ascii=False))
+            (out / f"{f.stem}.baseline.json").write_text(json.dumps({"text": text, "score": bsc, "usage": {"input_tokens": bl.usage.input_tokens, "output_tokens": bl.usage.output_tokens}, "seconds": round(secs, 2)}, indent=2, ensure_ascii=False))
             line += f" | baseline {bsc['actions']['tp']}/{bsc['actions']['gold']} (pred {bsc['actions']['pred']})"
         print(line, flush=True)
 
-    summary = {k: aggregate(v) for k, v in systems.items()}
-    for k in summary:
-        mm = meta[k]
-        summary[k]["cost_usd"] = price(model_name, mm["in"], mm["out"])
-        summary[k]["mean_seconds"] = mm["secs"] / len(files)
-        summary[k]["llm_calls"] = mm["calls"]
-        if k == "agent":
-            summary[k]["meetings_repaired"] = mm["repaired"]
-            summary[k]["items_dropped_by_grounding"] = mm["dropped"]
-    summary["config"] = {"model": model_name, "provider": args.provider, "effort": args.effort,
-                         "max_chars": args.max_chars, "repair": not args.no_repair, "meetings": len(files)}
-    (out / "summary.json").write_text(json.dumps(summary, indent=2))
-
-    def pct(x):
-        return f"{100 * x:.0f}%"
-    rows = ["| Metric | " + " | ".join(systems) + " |", "|---|" + "---|" * len(systems)]
-    metrics = [("Action items precision", lambda s: pct(s["action_items"]["precision"])),
-               ("Action items recall", lambda s: pct(s["action_items"]["recall"])),
-               ("Action items F1", lambda s: pct(s["action_items"]["f1"])),
-               ("Owner correct (matched items)", lambda s: pct(s["owner_accuracy"])),
-               ("Due date correct (matched items)", lambda s: pct(s["due_accuracy"])),
-               ("Decisions precision", lambda s: pct(s["decisions"]["precision"])),
-               ("Decisions recall", lambda s: pct(s["decisions"]["recall"])),
-               ("Mean seconds per meeting", lambda s: f"{s['mean_seconds']:.1f}"),
-               ("Total cost (USD)", lambda s: "n/a" if s["cost_usd"] is None else f"{s['cost_usd']:.3f}")]
-    for name, fn in metrics:
-        rows.append(f"| {name} | " + " | ".join(fn(summary[k]) for k in systems) + " |")
-    md = "\n".join(rows)
-    md += f"\n\nConfig: {json.dumps(summary['config'])}\n"
-    md += f"\nAgent: {meta['agent']['repaired']} meeting(s) needed a repair round; {meta['agent']['dropped']} item(s) dropped by the grounding check.\n"
-    (out / "summary.md").write_text(md)
-    print("\n" + md)
+    config = {"model": model_name, "provider": args.provider, "effort": args.effort,
+              "max_chars": args.max_chars, "repair": not args.no_repair, "meetings": len(files)}
+    print("\n" + write_summary(out, systems, meta, config))
     print(f"Results in {out}")
     return 0
 

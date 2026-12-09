@@ -1,0 +1,135 @@
+{
+  "result": {
+    "notes": {
+      "title": "Halvorsen Logistics Escalation: Distance Unit Migration Bug",
+      "summary": [
+        "Halvorsen Logistics escalated after three days of wrong route optimisation results caused by our migration script switching their distance unit from kilometres to miles.",
+        "Vikram has already reverted the unit; the three days of routes will be re-run and corrected files sent to the customer.",
+        "Rachel will call Halvorsen's ops director today and a one-month credit will be offered, given their January renewal.",
+        "A migration safeguard that diffs customer config before and after migrations will be ticketed and prioritised Monday.",
+        "Checking whether other customers were hit by the same script is the first priority, before end of day."
+      ],
+      "decisions": [
+        {
+          "decision": "Offer Halvorsen Logistics one month of credit.",
+          "evidence": "Yes. Let's offer one month of credit. I'm fine approving that."
+        },
+        {
+          "decision": "Add a check that diffs customer config before and after every migration and blocks if something changes.",
+          "evidence": "Let's do that. Vikram, write it up as a ticket and we'll prioritise it on Monday."
+        },
+        {
+          "decision": "Checking other affected customers takes priority over the route re-run.",
+          "evidence": "Vikram, that's first priority, before the re-run."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Call Halvorsen's ops director and walk her through what happened.",
+          "owner": "Rachel",
+          "due": "today",
+          "evidence": "I'll call their ops director today and walk her through what happened."
+        },
+        {
+          "task": "Check whether any other customers were hit by the same migration script.",
+          "owner": "Vikram",
+          "due": "before end of day",
+          "evidence": "Let's find out before end of day. Vikram, that's first priority, before the re-run."
+        },
+        {
+          "task": "Re-run the three days of routes and send corrected files to Laura.",
+          "owner": "Vikram",
+          "due": "tomorrow noon",
+          "evidence": "Yes, I'll re-run them and send the corrected files to Laura by tomorrow noon."
+        },
+        {
+          "task": "Pass the corrected files to the customer with a short note.",
+          "owner": "Laura",
+          "due": null,
+          "evidence": "And I'll pass them on to the customer with a short note."
+        },
+        {
+          "task": "Write up the migration config-diff check as a ticket.",
+          "owner": "Vikram",
+          "due": "Monday",
+          "evidence": "Vikram, write it up as a ticket and we'll prioritise it on Monday."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Were any other customers affected by the same migration script?",
+          "evidence": "Do we know if any other customers were hit by the same script?"
+        },
+        {
+          "question": "Risk to Halvorsen's January renewal.",
+          "evidence": "They're up for renewal in January, this matters."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2292,
+      "output_tokens": 867,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2292,
+          "output_tokens": 867,
+          "seconds": 10.75
+        }
+      ]
+    },
+    "seconds": 10.75
+  },
+  "score": {
+    "actions": {
+      "tp": 5,
+      "pred": 5,
+      "gold": 5,
+      "owner_correct": 5,
+      "due_correct": 4,
+      "due_gold": 4
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 3,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Write up the migration config-diff check as a ticket.",
+        "gold": "Write a ticket for the migration config diff check",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Re-run the three days of routes and send corrected files to Laura.",
+        "gold": "Re-run the three days of routes and send corrected files to Laura",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Pass the corrected files to the customer with a short note.",
+        "gold": "Pass the corrected files to the customer with a note",
+        "sim": 0.91,
+        "owner_ok": true
+      },
+      {
+        "pred": "Check whether any other customers were hit by the same migration script.",
+        "gold": "Check whether other customers were affected by the same migration script",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Call Halvorsen's ops director and walk her through what happened.",
+        "gold": "Call Halvorsen's ops director and explain what happened",
+        "sim": 0.82,
+        "owner_ok": true
+      }
+    ]
+  }
+}

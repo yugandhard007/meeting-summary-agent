@@ -1,0 +1,50 @@
+{
+  "text": "**Key updates**\n- Fraud scoring v3 recall on October hold-out: 0.81 vs. 0.74 for v2, at the same alert volume\n- Precision roughly flat\n- Weak spot: recall drops to 0.62 for merchants onboarded after August, due to limited labelled data\n- Running v2 and v3 in parallel was rejected because routing logic is bug-prone\n- Label delay (transaction to confirmed fraud) is still unknown and depends on chargebacks\n\n**Decisions**\n- v3 ships to all merchants, with a lower alert threshold for merchants onboarded after August\n- This is conditional on the simulation showing fewer than 200 extra alerts/day, the risk team's review capacity\n- A rollback runbook will be written\n- Release target remains Tuesday next week\n\n**Action items**\n- **Arjun:** Simulate the lower threshold on last month's traffic and report the alert count (by Wednesday)\n- **Arjun:** Write a short rollback runbook (alongside the simulation)\n- **Sofia:** Update the release note for the merchant team explaining possible alert changes\n- **Daniel:** Pull label delay figures from the case system and send them to Meera (before the release meeting)\n- **Meera:** Set up the v3 drift dashboard, matching v2's (before go-live)",
+  "score": {
+    "actions": {
+      "tp": 5,
+      "pred": 5,
+      "gold": 5,
+      "owner_correct": 5,
+      "due_correct": 3,
+      "due_gold": 3
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 4,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Arjun: Simulate the lower threshold on last month's traffic and report the alert count (by Wednesday)",
+        "gold": "Simulate the lower threshold on last month's traffic and check the alert count",
+        "sim": 0.82,
+        "owner_ok": true
+      },
+      {
+        "pred": "Daniel: Pull label delay figures from the case system and send them to Meera (before the release meeting)",
+        "gold": "Pull label delay numbers from the case system and send them to Meera",
+        "sim": 0.74,
+        "owner_ok": true
+      },
+      {
+        "pred": "Sofia: Update the release note for the merchant team explaining possible alert changes",
+        "gold": "Update the release note for the merchant team",
+        "sim": 0.67,
+        "owner_ok": true
+      },
+      {
+        "pred": "Arjun: Write a short rollback runbook (alongside the simulation)",
+        "gold": "Write the rollback runbook",
+        "sim": 0.6,
+        "owner_ok": true
+      },
+      {
+        "pred": "Meera: Set up the v3 drift dashboard, matching v2's (before go-live)",
+        "gold": "Set up the drift dashboard for v3",
+        "sim": 0.57,
+        "owner_ok": true
+      }
+    ]
+  }
+}

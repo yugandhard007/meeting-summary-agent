@@ -37,7 +37,7 @@ flowchart LR
 
 ## Evaluation
 
-`evals/` holds 12 meetings written for this project with hand-labelled decisions and action items (47 action items, 31 decisions). They cover the cases that break simple summarisers:
+`evals/` holds 12 meetings written for this project with hand-labelled decisions and action items (48 action items, 31 decisions). They cover the cases that break simple summarisers:
 
 | Case | File |
 |---|---|
@@ -46,22 +46,34 @@ flowchart LR
 | Hindi-English code-mixed speech | `05_campaign_hinglish` |
 | WebVTT captions from a video call | `10_client_call.vtt` |
 | Timestamps, honorifics (`Mr. Kulkarni`) | `03_customer_escalation`, `12_residents_association` |
-| Long meeting (79 turns) that exercises chunking | `11_quarterly_planning_long` |
+| Long meeting (79 turns, 12 action items) | `11_quarterly_planning_long` |
 
 Scoring (`evals/scoring.py`) is deterministic, no LLM grader: a predicted action item matches a gold one when their task descriptions share enough content words (token F1 ≥ 0.3), matched one-to-one; owner and deadline are then scored on matched pairs. The baseline is the single free-text prompt "Summarize … under Key updates, Decisions, Action items (with owner)". Every match decision is saved per meeting so it can be audited.
 
 ### Results
 
-> **Pending first run.** Run `make eval-baseline` (needs an Anthropic API key or `ant auth login`) and paste `evals/results/<run>/summary.md` here.
+`claude-opus-5-5` at low effort, Claude API, 12 meetings, run on 9 Dec 2026 (`evals/results/20261209-212844/`):
 
-| Metric | Agent | Baseline |
+| Metric | Agent | Baseline (single prompt) |
 |---|---|---|
-| Action items precision | – | – |
-| Action items recall | – | – |
-| Owner correct | – | – |
-| Due date correct | – | – |
-| Decisions precision / recall | – | – |
-| Cost for 12 meetings (USD) | – | – |
+| Action items precision | **100%** (48/48) | 91% (48/53) |
+| Action items recall | 100% (48/48) | 100% (48/48) |
+| Owner correct | 100% | 100% |
+| Due date correct | **100%** (36/36) | 94% (34/36) |
+| Decisions precision | **90%** (27/30) | 67% (29/43) |
+| Decisions recall | 87% (27/31) | 94% (29/31) |
+| Mean seconds per meeting | 10.0 | 4.9 |
+| Cost for all 12 meetings | $0.32 | $0.15 |
+
+What the numbers say:
+- Both find every real task with the right owner; a strong model gets that right either way. The difference is in what else they add. The baseline lists five tasks nobody took on, for example two "follow-ups" in the brainstorm that had no owner (`08`), and "decide the public launch date" with no owner (`09`). The agent lists none.
+- On decisions the baseline writes 43 for 31 real ones: it restates action items and plans as decisions. The agent is stricter (90% precision) and misses 4, mostly decisions that were only implied, such as "don't run v2 and v3 in parallel".
+- The grounding check sent one meeting (`07`) back for repair; nothing had to be dropped in the end.
+- The agent costs about twice as much and takes twice as long, because it writes quotes for every item and returns structured output. That's 3 cents a meeting.
+
+Two corrections were made after this run, both re-scored from the saved outputs with `evals/rescore.py`, with no new model calls. The first was a labelling error: in `11`, "Jonas, you add cohort retention…" is an action item, and both systems found it but the gold list missed it. The second was a scorer bug: a baseline bullet saying "None" was counted as an action item. The numbers before these corrections are in `summary.original.md` (agent 98% and baseline 87% action-item precision).
+
+The long meeting (9,400 characters) fits in one call at the default 12,000-character limit, so this run didn't use the chunked path. `make eval-chunked` forces it.
 
 ## Run it
 
@@ -74,7 +86,7 @@ meeting-agent summarize meeting.vtt --json          # full result: notes, droppe
 meeting-agent ask meeting.txt "Who owns the API docs?"
 meeting-agent --provider bedrock summarize meeting.txt   # Claude on Amazon Bedrock, uses your AWS credentials
 
-make test                 # 19 offline tests, no API calls
+make test                 # offline tests, no API calls
 make eval-baseline        # agent vs baseline on the 12 labelled meetings
 ```
 

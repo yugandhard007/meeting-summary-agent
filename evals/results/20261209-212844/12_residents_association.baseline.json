@@ -1,0 +1,48 @@
+{
+  "text": "**Key updates**\n- Water tank cleaning is overdue (last done in June), and residents are complaining about the smell.\n- Two cleaning quotes were received: Aqua Care at ₹14,000 and CleanFlow at ₹11,500. CleanFlow reportedly did poor work at Shanti Nagar.\n- Visitors are parking in residents' spots. Last week an ambulance couldn't get in.\n- Some residents suggested a second night watchman, which would cost ₹12,000/month extra.\n- The children want to do a cultural program again for Republic Day.\n- Eleven flats have pending maintenance dues.\n\n**Decisions**\n- Hire Aqua Care for tank cleaning, scheduled on a weekday.\n- Address parking with resident stickers and two signboards at the gate.\n- No second watchman for now. The committee will see whether the stickers solve the problem.\n- Republic Day: flag hoisting at 8 AM, followed by the cultural program, with a budget of ₹5,000.\n- Pending dues will be discussed at next month's meeting.\n\n**Action items**\n- **Mr. Kulkarni:** Call Aqua Care and fix a weekday cleaning date this week.\n- **Farhan:** Design parking stickers and bring a sample to the next meeting.\n- **Mrs. Iyer:** Get two signboards made for the gate.\n- **Mrs. Iyer:** Coordinate with parents for the Republic Day program.\n- **Unassigned:** Collect pending maintenance dues (to be discussed next month).",
+  "score": {
+    "actions": {
+      "tp": 4,
+      "pred": 5,
+      "gold": 4,
+      "owner_correct": 4,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 3,
+      "pred": 5,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Mrs. Iyer: Coordinate with parents for the Republic Day program.",
+        "gold": "Coordinate with parents for the Republic Day program",
+        "sim": 0.83,
+        "owner_ok": true
+      },
+      {
+        "pred": "Farhan: Design parking stickers and bring a sample to the next meeting.",
+        "gold": "Design resident parking stickers and bring a sample",
+        "sim": 0.77,
+        "owner_ok": true
+      },
+      {
+        "pred": "Mr. Kulkarni: Call Aqua Care and fix a weekday cleaning date this week.",
+        "gold": "Call Aqua Care and fix a date for tank cleaning",
+        "sim": 0.71,
+        "owner_ok": true
+      },
+      {
+        "pred": "Mrs. Iyer: Get two signboards made for the gate.",
+        "gold": "Get two parking signs made for the gate",
+        "sim": 0.44,
+        "owner_ok": true
+      },
+      {
+        "pred": "Unassigned: Collect pending maintenance dues (to be discussed next month).",
+        "gold": null
+      }
+    ]
+  }
+}

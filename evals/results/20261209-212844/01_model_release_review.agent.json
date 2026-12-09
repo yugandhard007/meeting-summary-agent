@@ -1,0 +1,131 @@
+{
+  "result": {
+    "notes": {
+      "title": "Model release review - fraud scoring v3",
+      "summary": [
+        "v3 improves recall to 0.81 vs 0.74 for v2 at the same alert volume on the October hold-out, with flat precision.",
+        "Weak spot: recall drops to 0.62 on merchants onboarded after August due to limited labelled data.",
+        "v3 will ship to everyone with a lower alert threshold for new merchants, conditional on the simulation staying under two hundred extra alerts a day.",
+        "Running v2 in parallel for new merchants was rejected because routing logic is a source of bugs.",
+        "Release target stays Tuesday next week; drift dashboard and rollback runbook to be ready before go-live."
+      ],
+      "decisions": [
+        {
+          "decision": "v3 ships to everyone with a lower threshold for merchants onboarded after August, provided the simulation stays under two hundred extra alerts a day.",
+          "evidence": "v3 ships to everyone, with a lower threshold for merchants onboarded after August, as long as Arjun's simulation stays under two hundred extra alerts a day."
+        },
+        {
+          "decision": "The release target remains Tuesday next week.",
+          "evidence": "Release target stays Tuesday next week."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Simulate the lower threshold on last month's traffic and check the alert count.",
+          "owner": "Arjun",
+          "due": "Wednesday",
+          "evidence": "I'll simulate the lower threshold on last month's traffic and check the alert count. I can have that by Wednesday."
+        },
+        {
+          "task": "Update the release note for the merchant team explaining possible alert number changes.",
+          "owner": "Sofia",
+          "due": null,
+          "evidence": "I'll update the release note for the merchant team so they know why their alert numbers might move."
+        },
+        {
+          "task": "Pull label delay numbers from the case system and send them to Meera.",
+          "owner": "Daniel",
+          "due": "before the release meeting",
+          "evidence": "I'll pull the numbers from the case system and send them to you before the release meeting."
+        },
+        {
+          "task": "Set up the drift dashboard for v3.",
+          "owner": "Meera",
+          "due": "before go-live",
+          "evidence": "I'll set up the drift dashboard for v3 before go-live, same as we had for v2."
+        },
+        {
+          "task": "Write a short rollback runbook.",
+          "owner": "Arjun",
+          "due": null,
+          "evidence": "Sure, I'll do it alongside the simulation."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "How long is the delay between a transaction and a confirmed fraud label?",
+          "evidence": "How long between a transaction and a confirmed fraud label?"
+        },
+        {
+          "question": "Will the lower threshold for new merchants keep extra alerts under two hundred a day?",
+          "evidence": "I can live with that if the extra alerts stay under what my team can review."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2529,
+      "output_tokens": 882,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2529,
+          "output_tokens": 882,
+          "seconds": 12.54
+        }
+      ]
+    },
+    "seconds": 12.54
+  },
+  "score": {
+    "actions": {
+      "tp": 5,
+      "pred": 5,
+      "gold": 5,
+      "owner_correct": 5,
+      "due_correct": 3,
+      "due_gold": 3
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Set up the drift dashboard for v3.",
+        "gold": "Set up the drift dashboard for v3",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Pull label delay numbers from the case system and send them to Meera.",
+        "gold": "Pull label delay numbers from the case system and send them to Meera",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Simulate the lower threshold on last month's traffic and check the alert count.",
+        "gold": "Simulate the lower threshold on last month's traffic and check the alert count",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Write a short rollback runbook.",
+        "gold": "Write the rollback runbook",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Update the release note for the merchant team explaining possible alert number changes.",
+        "gold": "Update the release note for the merchant team",
+        "sim": 0.67,
+        "owner_ok": true
+      }
+    ]
+  }
+}

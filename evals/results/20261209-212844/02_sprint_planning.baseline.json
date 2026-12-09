@@ -1,0 +1,50 @@
+{
+  "text": "**Key updates**\n- Sprint 14 capacity is about 40 points.\n- Kabir is out Thursday and Friday.\n- Stripe webhook events are lost if our server is down when Stripe calls.\n- The onboarding checklist design is ready. The front end depends on a new checklist progress endpoint.\n- CSV exports over 10,000 rows time out. The fix is to stream the file instead of building it in memory.\n- The staging database is almost out of disk space.\n- Sprint demo is Friday the 19th.\n\n**Decisions**\n- Stripe webhook retries (idempotent queue, about 8 points) are in the sprint.\n- The onboarding checklist redesign (endpoint and front end) is in the sprint.\n- The CSV export bug moves to next sprint.\n- No dark mode this quarter, as agreed in the roadmap review.\n\n**Action items**\n- **Tom:** Build the idempotent queue for Stripe webhook retries.\n- **Tom:** Clean up the staging database today.\n- **Kabir:** Build the checklist progress endpoint on Monday.\n- **Nina:** Build the onboarding checklist front end, starting Tuesday.\n- **Priya:** Tell the two customers who reported the CSV export bug that the fix is coming next sprint.",
+  "score": {
+    "actions": {
+      "tp": 5,
+      "pred": 5,
+      "gold": 5,
+      "owner_correct": 5,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 3,
+      "pred": 4,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Priya: Tell the two customers who reported the CSV export bug that the fix is coming next sprint.",
+        "gold": "Tell the two customers who reported the CSV export bug",
+        "sim": 0.8,
+        "owner_ok": true
+      },
+      {
+        "pred": "Kabir: Build the checklist progress endpoint on Monday.",
+        "gold": "Build the checklist progress endpoint",
+        "sim": 0.8,
+        "owner_ok": true
+      },
+      {
+        "pred": "Nina: Build the onboarding checklist front end, starting Tuesday.",
+        "gold": "Build the onboarding checklist front end",
+        "sim": 0.77,
+        "owner_ok": true
+      },
+      {
+        "pred": "Tom: Build the idempotent queue for Stripe webhook retries.",
+        "gold": "Add an idempotent queue for Stripe webhook retries",
+        "sim": 0.77,
+        "owner_ok": true
+      },
+      {
+        "pred": "Tom: Clean up the staging database today.",
+        "gold": "Clean up the staging database disk",
+        "sim": 0.67,
+        "owner_ok": true
+      }
+    ]
+  }
+}

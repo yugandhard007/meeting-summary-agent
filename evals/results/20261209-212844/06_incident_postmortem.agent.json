@@ -1,0 +1,106 @@
+{
+  "result": {
+    "notes": {
+      "title": "Incident review - checkout outage, 2 Dec",
+      "summary": [
+        "Checkout outage on Tuesday caused 42 minutes of failed payments after the new tax service deploy at 14:05; rollback at 14:47.",
+        "Root cause: the new tax service returns amounts as strings while checkout expected numbers; the contract test was skipped after being marked flaky.",
+        "Alerting was slow because the alert requires error rate above 20 percent for ten minutes straight.",
+        "Rollback was delayed because the team initially suspected the payment provider.",
+        "Tax-service deploys will go behind a feature flag from now on."
+      ],
+      "decisions": [
+        {
+          "decision": "Tax-service deploys go behind a feature flag from now on.",
+          "evidence": "And we're agreed tax-service deploys go behind a feature flag from now on."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Cut the checkout alert window to two minutes.",
+          "owner": "Jia",
+          "due": "this week",
+          "evidence": "I'll cut it to two minutes for checkout. I'll ship it this week."
+        },
+        {
+          "task": "Fix the flaky contract test and make it blocking in CI.",
+          "owner": "Omar",
+          "due": "next Friday",
+          "evidence": "I'll fix the flaky contract test and make it blocking in CI. Give me until next Friday."
+        },
+        {
+          "task": "Build a bot that posts every deploy to the incident channel automatically.",
+          "owner": "Jia",
+          "due": null,
+          "evidence": "Sure, I'll take the deploy bot."
+        },
+        {
+          "task": "Write the incident report and share it with leadership.",
+          "owner": "Sam",
+          "due": "Thursday",
+          "evidence": "I'll write the incident report and share it with leadership by Thursday."
+        }
+      ],
+      "open_questions": []
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2350,
+      "output_tokens": 553,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2350,
+          "output_tokens": 553,
+          "seconds": 7.04
+        }
+      ]
+    },
+    "seconds": 7.04
+  },
+  "score": {
+    "actions": {
+      "tp": 4,
+      "pred": 4,
+      "gold": 4,
+      "owner_correct": 4,
+      "due_correct": 3,
+      "due_gold": 3
+    },
+    "decisions": {
+      "tp": 1,
+      "pred": 1,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Write the incident report and share it with leadership.",
+        "gold": "Write the incident report and share it with leadership",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Fix the flaky contract test and make it blocking in CI.",
+        "gold": "Fix the flaky contract test and make it blocking in CI",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Cut the checkout alert window to two minutes.",
+        "gold": "Cut the checkout alert window to two minutes",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Build a bot that posts every deploy to the incident channel automatically.",
+        "gold": "Build a bot that posts every deploy to the incident channel",
+        "sim": 0.93,
+        "owner_ok": true
+      }
+    ]
+  }
+}

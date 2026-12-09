@@ -1,0 +1,44 @@
+{
+  "text": "**Key updates**\n- Checkout outage on Tuesday: 42 minutes of failed payments.\n- Timeline:\n  - 14:05: new tax service deployed.\n  - 14:09: checkout error rate hit 35%.\n  - 14:20: alert fired.\n  - 14:47: rollback.\n- Slow alert: it requires an error rate above 20% for 10 straight minutes, which is too long for checkout.\n- Slow rollback: the team first suspected the payment provider rather than the tax service.\n- Root cause: the tax service returned amounts as strings, but checkout expected numbers. The contract test that would have caught this was skipped because it had been marked flaky last month.\n\n**Decisions**\n- Shorten the checkout alert window to 2 minutes.\n- Make the contract test blocking in CI.\n- Post every deploy automatically to the incident channel.\n- Put all tax-service deploys behind a feature flag from now on.\n\n**Action items**\n- Cut the checkout alert window to 2 minutes, this week (Jia).\n- Fix the flaky contract test and make it blocking in CI, by next Friday (Omar).\n- Build a bot that posts deploys to the incident channel (Jia).\n- Write the incident report and share it with leadership by Thursday (Sam).",
+  "score": {
+    "actions": {
+      "tp": 4,
+      "pred": 4,
+      "gold": 4,
+      "owner_correct": 4,
+      "due_correct": 3,
+      "due_gold": 3
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 4,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Build a bot that posts deploys to the incident channel (Jia).",
+        "gold": "Build a bot that posts every deploy to the incident channel",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Fix the flaky contract test and make it blocking in CI, by next Friday (Omar).",
+        "gold": "Fix the flaky contract test and make it blocking in CI",
+        "sim": 0.86,
+        "owner_ok": true
+      },
+      {
+        "pred": "Write the incident report and share it with leadership by Thursday (Sam).",
+        "gold": "Write the incident report and share it with leadership",
+        "sim": 0.83,
+        "owner_ok": true
+      },
+      {
+        "pred": "Cut the checkout alert window to 2 minutes, this week (Jia).",
+        "gold": "Cut the checkout alert window to two minutes",
+        "sim": 0.71,
+        "owner_ok": true
+      }
+    ]
+  }
+}

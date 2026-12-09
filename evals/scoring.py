@@ -131,6 +131,8 @@ def parse_baseline(text: str) -> tuple[list[dict], list[str]]:
         if not m or section is None:
             continue
         item = m.group(1).replace("**", "").strip()
+        if re.match(r"^(none|no (tasks|action items|decisions|formal))\b", item.lower()):
+            continue  # the model saying there are none is not an item
         if section == "d":
             decisions.append(item)
         else:

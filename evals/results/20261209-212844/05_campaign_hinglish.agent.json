@@ -1,0 +1,107 @@
+{
+  "result": {
+    "notes": {
+      "title": "Diwali Campaign Review",
+      "summary": [
+        "Instagram underperformed: CTR was 0.6 percent against a 1.2 percent target; reels did almost double static posts.",
+        "Static posts will be dropped; only reels and stories from now on.",
+        "Google search was the best channel with cost per lead of 180 rupees; 20 percent of Instagram budget moves to Google search for the winter sale.",
+        "Influencer reach numbers are still pending from the agency.",
+        "Landing page is slow on mobile with a 70 percent bounce rate, and it has no owner since Karan left."
+      ],
+      "decisions": [
+        {
+          "decision": "Stop static posts in the next campaign and use only reels and stories.",
+          "evidence": "Toh next campaign mein static posts band karte hain. Only reels and stories from now on."
+        },
+        {
+          "decision": "Move twenty percent of the Instagram budget to Google search for the winter sale.",
+          "evidence": "Then let's move twenty percent of the Instagram budget to Google search for the winter sale. Final hai."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Rework the winter sale media plan with the new budget split and share it.",
+          "owner": "Simran",
+          "due": "Thursday",
+          "evidence": "I'll rework the winter sale media plan with the new split and share it by Thursday."
+        },
+        {
+          "task": "Follow up with the agency for the influencer reach numbers.",
+          "owner": "Rohit",
+          "due": "today",
+          "evidence": "Haan, I'll call them today."
+        },
+        {
+          "task": "Raise the landing page ownership with the tech team lead and get an owner assigned.",
+          "owner": "Neha",
+          "due": null,
+          "evidence": "Okay, I'll raise it with the tech team lead and get an owner assigned."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Who owns the landing page after Karan left, and how will the slow mobile performance be fixed?",
+          "evidence": "But who owns the landing page now, after Karan left?"
+        },
+        {
+          "question": "Mobile bounce rate on the landing page is 70 percent.",
+          "evidence": "One concern, the landing page is slow on mobile. Bounce rate 70 percent hai mobile pe."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2207,
+      "output_tokens": 683,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2207,
+          "output_tokens": 683,
+          "seconds": 8.68
+        }
+      ]
+    },
+    "seconds": 8.68
+  },
+  "score": {
+    "actions": {
+      "tp": 3,
+      "pred": 3,
+      "gold": 3,
+      "owner_correct": 3,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Follow up with the agency for the influencer reach numbers.",
+        "gold": "Follow up with the agency for influencer reach numbers",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Rework the winter sale media plan with the new budget split and share it.",
+        "gold": "Rework the winter sale media plan with the new budget split and share it",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Raise the landing page ownership with the tech team lead and get an owner assigned.",
+        "gold": "Raise the slow mobile landing page with the tech team lead and get an owner assigned",
+        "sim": 0.84,
+        "owner_ok": true
+      }
+    ]
+  }
+}

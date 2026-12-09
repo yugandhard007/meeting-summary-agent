@@ -1,0 +1,91 @@
+{
+  "result": {
+    "notes": {
+      "title": "Backend Candidate Debrief: Marco",
+      "summary": [
+        "Panel agreed to hire Marco at senior level one, not senior two.",
+        "Ravi: strong system design (rate limiter, failure modes); coding okay but a bit slow.",
+        "Grace: solved coding round with two hints; lean hire, not strong hire.",
+        "Ananya: values interview was great; clear communicator who owned his mistakes.",
+        "Second candidate Lena withdrew yesterday; reopening sourcing is on hold until Marco responds."
+      ],
+      "decisions": [
+        {
+          "decision": "Hire Marco at senior level one, not senior two.",
+          "evidence": "Okay, decision is hire at senior level one, not senior two."
+        },
+        {
+          "decision": "Wait until Marco accepts or declines before reopening sourcing for a second backend hire.",
+          "evidence": "Let's wait until Marco accepts or declines. No point reopening now."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Send the hire recommendation to the hiring manager.",
+          "owner": "Ananya",
+          "due": "today",
+          "evidence": "I'll send the recommendation to the hiring manager today."
+        },
+        {
+          "task": "Write up coding interview notes in the system.",
+          "owner": "Grace",
+          "due": "this afternoon",
+          "evidence": "Yes, I'll add them this afternoon."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Should sourcing be reopened for a second backend hire, pending Marco's answer?",
+          "evidence": "Should we reopen the sourcing for a second backend hire?"
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2163,
+      "output_tokens": 487,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2163,
+          "output_tokens": 487,
+          "seconds": 6.56
+        }
+      ]
+    },
+    "seconds": 6.56
+  },
+  "score": {
+    "actions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2,
+      "owner_correct": 2,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Write up coding interview notes in the system.",
+        "gold": "Write up coding interview notes in the system",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Send the hire recommendation to the hiring manager.",
+        "gold": "Send the hiring recommendation to the hiring manager",
+        "sim": 0.89,
+        "owner_ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "text": "**Key updates**\n- Debrief held for backend candidate Marco.\n- Ravi (system design): Strong. Designed the rate limiter well and asked good questions about failure modes. Coding was okay but a bit slow.\n- Grace (coding): Solved the problem with two hints. Lean hire.\n- Ananya (values): Excellent. Clear communicator who owned his mistakes.\n- Second candidate, Lena, withdrew yesterday.\n\n**Decisions**\n- Hire Marco at Senior Level 1, not Senior 2. His design skills are strong, but his coding doesn't support Senior 2.\n- Don't reopen sourcing for a second backend hire until Marco accepts or declines.\n\n**Action items**\n- Send hire recommendation to the hiring manager today (Ananya)\n- Add missing coding interview notes to the system this afternoon (Grace)",
+  "score": {
+    "actions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2,
+      "owner_correct": 2,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2
+    },
+    "rows": [
+      {
+        "pred": "Send hire recommendation to the hiring manager today (Ananya)",
+        "gold": "Send the hiring recommendation to the hiring manager",
+        "sim": 0.73,
+        "owner_ok": true
+      },
+      {
+        "pred": "Add missing coding interview notes to the system this afternoon (Grace)",
+        "gold": "Write up coding interview notes in the system",
+        "sim": 0.62,
+        "owner_ok": true
+      }
+    ]
+  }
+}

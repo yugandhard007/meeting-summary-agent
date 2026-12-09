@@ -1,0 +1,38 @@
+{
+  "text": "**Key updates**\n- Pilot field accuracy: 94% on invoices, 81% on purchase orders.\n- Purchase orders still need too much manual correction.\n- Most PO errors are on line items in multi-page orders.\n- Fine-tuning on 50 more multi-page samples could improve this layout.\n- Document storage location is unconfirmed. Yugo believes it is Frankfurt (EU), pending infra team confirmation.\n\n**Decisions**\n- Extend the pilot by two months at the same price.\n- Use the additional multi-page samples to fine-tune for multi-page PO layouts.\n\n**Action items**\n- **Martin:** Send 50 multi-page purchase order samples by next Wednesday.\n- **Elena:** Send the contract amendment tomorrow.\n- **Yugo:** Confirm the storage location with the infra team and reply in writing by Friday.",
+  "score": {
+    "actions": {
+      "tp": 3,
+      "pred": 3,
+      "gold": 3,
+      "owner_correct": 3,
+      "due_correct": 3,
+      "due_gold": 3
+    },
+    "decisions": {
+      "tp": 1,
+      "pred": 2,
+      "gold": 1
+    },
+    "rows": [
+      {
+        "pred": "Yugo: Confirm the storage location with the infra team and reply in writing by Friday.",
+        "gold": "Confirm document storage location with infra and reply in writing",
+        "sim": 0.75,
+        "owner_ok": true
+      },
+      {
+        "pred": "Martin: Send 50 multi-page purchase order samples by next Wednesday.",
+        "gold": "Send fifty multi-page purchase order samples",
+        "sim": 0.75,
+        "owner_ok": true
+      },
+      {
+        "pred": "Elena: Send the contract amendment tomorrow.",
+        "gold": "Send the contract amendment",
+        "sim": 0.75,
+        "owner_ok": true
+      }
+    ]
+  }
+}

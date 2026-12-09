@@ -1,0 +1,67 @@
+{
+  "result": {
+    "notes": {
+      "title": "Hackathon Brainstorm: AI for Small Shops",
+      "summary": [
+        "Brainstorm only; no idea was picked and the team will revisit next time.",
+        "Idea: WhatsApp bot that answers stock questions for shops.",
+        "Idea: reading handwritten bills and turning them into a ledger; handwriting OCR is seen as hard.",
+        "Idea: demand forecasting for festival season, but the team lacks the data."
+      ],
+      "decisions": [],
+      "action_items": [],
+      "open_questions": [
+        {
+          "question": "Which idea should the team pick for the hackathon?",
+          "evidence": "No need to pick today, we'll come back to it next time."
+        },
+        {
+          "question": "Which models are currently good at handwriting recognition?",
+          "evidence": "We should probably look at what models are good at handwriting these days."
+        },
+        {
+          "question": "Is there open retail data available to support demand forecasting?",
+          "evidence": "Maybe we can find some open retail datasets."
+        },
+        {
+          "question": "Is OCR on handwritten bills feasible given its difficulty?",
+          "evidence": "Though OCR on handwriting is hard."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2019,
+      "output_tokens": 349,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2019,
+          "output_tokens": 349,
+          "seconds": 5.12
+        }
+      ]
+    },
+    "seconds": 5.12
+  },
+  "score": {
+    "actions": {
+      "tp": 0,
+      "pred": 0,
+      "gold": 0,
+      "owner_correct": 0,
+      "due_correct": 0,
+      "due_gold": 0
+    },
+    "decisions": {
+      "tp": 0,
+      "pred": 0,
+      "gold": 0
+    },
+    "rows": []
+  }
+}

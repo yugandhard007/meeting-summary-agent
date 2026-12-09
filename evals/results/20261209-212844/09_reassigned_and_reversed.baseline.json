@@ -1,0 +1,36 @@
+{
+  "text": "**Key updates**\n- Ben has moved to the billing migration full time and can no longer write the API docs.\n- The partner beta is scheduled for the 10th.\n- Ben and Aisha felt a public launch on the 20th was too early, since it would allow only ten days of beta feedback.\n- Partners will need sandbox keys, so a sandbox key flow is required.\n\n**Decisions**\n- Aisha takes over the API docs from Ben.\n- The proposed public launch on the 20th is dropped. The public launch date will be set after the beta.\n- No new logo will be designed. The portal will use the main brand logo.\n\n**Action items**\n- **Aisha:** Write the API docs before the partner beta on the 10th.\n- **Chloe:** Set up the sandbox key flow this week.\n- **Team:** Decide the public launch date after the beta (no owner assigned).",
+  "score": {
+    "actions": {
+      "tp": 2,
+      "pred": 3,
+      "gold": 2,
+      "owner_correct": 2,
+      "due_correct": 1,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 3,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Chloe: Set up the sandbox key flow this week.",
+        "gold": "Set up the sandbox key flow for partners",
+        "sim": 0.73,
+        "owner_ok": true
+      },
+      {
+        "pred": "Aisha: Write the API docs before the partner beta on the 10th.",
+        "gold": "Write the API docs",
+        "sim": 0.6,
+        "owner_ok": true
+      },
+      {
+        "pred": "Team: Decide the public launch date after the beta (no owner assigned).",
+        "gold": null
+      }
+    ]
+  }
+}

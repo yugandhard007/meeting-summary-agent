@@ -1,0 +1,123 @@
+{
+  "result": {
+    "notes": {
+      "title": "Green Park Residents' Association - Monthly Meeting",
+      "summary": [
+        "Water tank cleaning is overdue (last done in June); Aqua Care chosen at 14,000 over CleanFlow at 11,500.",
+        "Visitor parking in residents' spots blocked an ambulance; resident stickers and gate signs will be introduced.",
+        "A second night watchman will not be hired for now due to the 12,000/month cost.",
+        "Republic Day: flag hoisting at 8 followed by children's cultural program, budget 5,000.",
+        "Eleven flats have pending maintenance dues; discussion deferred to next month."
+      ],
+      "decisions": [
+        {
+          "decision": "Aqua Care will be hired for the water tank cleaning.",
+          "evidence": "Okay, we go with Aqua Care."
+        },
+        {
+          "decision": "A second night watchman will not be hired for now.",
+          "evidence": "Let's not hire a second watchman for now. We'll see if the stickers solve it."
+        },
+        {
+          "decision": "Republic Day will have flag hoisting at 8 followed by the program, with a 5,000 budget.",
+          "evidence": "let's do the flag hoisting at 8 and the program after. Budget 5,000 like last year."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Call Aqua Care and fix a weekday date for tank cleaning.",
+          "owner": "Kulkarni",
+          "due": "this week",
+          "evidence": "I will call them and fix a date this week."
+        },
+        {
+          "task": "Design resident parking stickers and bring a sample.",
+          "owner": "Farhan",
+          "due": "next meeting",
+          "evidence": "I'll bring a sample to the next meeting."
+        },
+        {
+          "task": "Get two parking signboards made for the gate.",
+          "owner": "Iyer",
+          "due": null,
+          "evidence": "I'll get the signs made. Two boards at the gate."
+        },
+        {
+          "task": "Coordinate with parents for the Republic Day cultural program.",
+          "owner": "Iyer",
+          "due": null,
+          "evidence": "I'll coordinate with the parents for the program."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Who will collect pending maintenance dues from the eleven flats that haven't paid?",
+          "evidence": "And somebody should collect the maintenance dues that are pending. Eleven flats haven't paid."
+        },
+        {
+          "question": "Will stickers and signs solve the parking problem, or will a second watchman be needed later?",
+          "evidence": "We'll see if the stickers solve it."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2441,
+      "output_tokens": 771,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2441,
+          "output_tokens": 771,
+          "seconds": 9.6
+        }
+      ]
+    },
+    "seconds": 9.6
+  },
+  "score": {
+    "actions": {
+      "tp": 4,
+      "pred": 4,
+      "gold": 4,
+      "owner_correct": 4,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 3,
+      "pred": 3,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Design resident parking stickers and bring a sample.",
+        "gold": "Design resident parking stickers and bring a sample",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Call Aqua Care and fix a weekday date for tank cleaning.",
+        "gold": "Call Aqua Care and fix a date for tank cleaning",
+        "sim": 0.93,
+        "owner_ok": true
+      },
+      {
+        "pred": "Coordinate with parents for the Republic Day cultural program.",
+        "gold": "Coordinate with parents for the Republic Day program",
+        "sim": 0.91,
+        "owner_ok": true
+      },
+      {
+        "pred": "Get two parking signboards made for the gate.",
+        "gold": "Get two parking signs made for the gate",
+        "sim": 0.75,
+        "owner_ok": true
+      }
+    ]
+  }
+}

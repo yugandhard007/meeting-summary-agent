@@ -34,6 +34,11 @@
    "due": "the end of next week"
   },
   {
+   "task": "Add cohort retention and finance-approved revenue metrics to the semantic layer",
+   "owner": "Jonas",
+   "due": "this quarter"
+  },
+  {
    "task": "Set up a session with finance to agree revenue metric definitions",
    "owner": "Jonas",
    "due": "the first week of January"

@@ -1,0 +1,139 @@
+{
+  "result": {
+    "notes": {
+      "title": "Sprint 14 Planning",
+      "summary": [
+        "Sprint 14 scope: Stripe webhook retries, onboarding checklist endpoint and front end, and staging database cleanup; demo is Friday the 19th.",
+        "Tom will add an idempotent queue for Stripe webhook retries (about eight points) so events aren't lost when the server is down.",
+        "Kabir builds the checklist progress endpoint Monday; Nina builds the onboarding checklist front end from Tuesday.",
+        "CSV export timeout bug (over ten thousand rows) is deferred to next sprint; Priya will inform the reporting customers.",
+        "Dark mode remains out of scope this quarter."
+      ],
+      "decisions": [
+        {
+          "decision": "Stripe webhook retries with an idempotent queue are included in Sprint 14.",
+          "evidence": "Okay, that's in. Next is the onboarding checklist redesign."
+        },
+        {
+          "decision": "The CSV export bug fix is deferred to next sprint.",
+          "evidence": "Let's leave the CSV export for next sprint then."
+        },
+        {
+          "decision": "Dark mode will not be done this quarter.",
+          "evidence": "Not this quarter. We said no to dark mode in the roadmap review and nothing has changed."
+        },
+        {
+          "decision": "Sprint scope is webhook retries, the checklist endpoint and front end, and the staging cleanup.",
+          "evidence": "So the sprint is webhook retries, the checklist endpoint and front end, and the staging cleanup."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Add an idempotent queue for Stripe webhook retries.",
+          "owner": "Tom",
+          "due": null,
+          "evidence": "I want to add an idempotent queue. It's about eight points."
+        },
+        {
+          "task": "Build the checklist progress endpoint.",
+          "owner": "Kabir",
+          "due": "Monday",
+          "evidence": "I'll build that endpoint on Monday, before I leave. It's small."
+        },
+        {
+          "task": "Build the onboarding checklist front end.",
+          "owner": "Nina",
+          "due": null,
+          "evidence": "Great, then I'll pick up the front end from Tuesday."
+        },
+        {
+          "task": "Tell the two customers who reported the CSV export bug that it is deferred.",
+          "owner": "Priya",
+          "due": null,
+          "evidence": "I'll tell the two customers who reported it."
+        },
+        {
+          "task": "Clean up the staging database disk space.",
+          "owner": "Tom",
+          "due": "today",
+          "evidence": "I'll do that today, it's ten minutes."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "CSV export should likely be streamed instead of built in memory; not yet scheduled or owned.",
+          "evidence": "We should stream it instead of building the file in memory."
+        },
+        {
+          "question": "Sales keeps requesting dark mode despite it being out of scope.",
+          "evidence": "What about the dark mode request? Sales keeps asking."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2297,
+      "output_tokens": 905,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2297,
+          "output_tokens": 905,
+          "seconds": 11.26
+        }
+      ]
+    },
+    "seconds": 11.26
+  },
+  "score": {
+    "actions": {
+      "tp": 5,
+      "pred": 5,
+      "gold": 5,
+      "owner_correct": 5,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 3,
+      "pred": 4,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Build the onboarding checklist front end.",
+        "gold": "Build the onboarding checklist front end",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Build the checklist progress endpoint.",
+        "gold": "Build the checklist progress endpoint",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Add an idempotent queue for Stripe webhook retries.",
+        "gold": "Add an idempotent queue for Stripe webhook retries",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Tell the two customers who reported the CSV export bug that it is deferred.",
+        "gold": "Tell the two customers who reported the CSV export bug",
+        "sim": 0.94,
+        "owner_ok": true
+      },
+      {
+        "pred": "Clean up the staging database disk space.",
+        "gold": "Clean up the staging database disk",
+        "sim": 0.89,
+        "owner_ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "result": {
+    "notes": {
+      "title": "Document Extraction Pilot Extension Discussion",
+      "summary": [
+        "Pilot results: 94 percent field accuracy on invoices, 81 percent on purchase orders.",
+        "Purchase order errors are mostly on line items in multi-page orders; fine-tuning planned with fifty more multi-page samples.",
+        "Pilot extended by two months at the same price; contract amendment to follow.",
+        "Security team asked where documents are stored; Yugo believes Frankfurt and will confirm in writing."
+      ],
+      "decisions": [
+        {
+          "decision": "Extend the document extraction pilot by two months at the same price.",
+          "evidence": "That works for us. Let's extend by two months."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Send fifty multi-page purchase order samples for fine-tuning.",
+          "owner": "Martin",
+          "due": "next Wednesday",
+          "evidence": "I can get you those. I'll send the fifty samples by next Wednesday."
+        },
+        {
+          "task": "Send the contract amendment for the pilot extension.",
+          "owner": "Elena",
+          "due": "tomorrow",
+          "evidence": "Great. I'll send the contract amendment tomorrow."
+        },
+        {
+          "task": "Confirm document storage location with the infra team and reply in writing.",
+          "owner": "Yugo",
+          "due": "Friday",
+          "evidence": "let me confirm with our infra team and get back to you in writing by Friday."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Are the documents stored in the EU (believed to be Frankfurt, unconfirmed)?",
+          "evidence": "Our security team wants to know where the documents are stored. Is it in the EU?"
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2070,
+      "output_tokens": 513,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2070,
+          "output_tokens": 513,
+          "seconds": 6.91
+        }
+      ]
+    },
+    "seconds": 6.91
+  },
+  "score": {
+    "actions": {
+      "tp": 3,
+      "pred": 3,
+      "gold": 3,
+      "owner_correct": 3,
+      "due_correct": 3,
+      "due_gold": 3
+    },
+    "decisions": {
+      "tp": 1,
+      "pred": 1,
+      "gold": 1
+    },
+    "rows": [
+      {
+        "pred": "Confirm document storage location with the infra team and reply in writing.",
+        "gold": "Confirm document storage location with infra and reply in writing",
+        "sim": 0.93,
+        "owner_ok": true
+      },
+      {
+        "pred": "Send fifty multi-page purchase order samples for fine-tuning.",
+        "gold": "Send fifty multi-page purchase order samples",
+        "sim": 0.88,
+        "owner_ok": true
+      },
+      {
+        "pred": "Send the contract amendment for the pilot extension.",
+        "gold": "Send the contract amendment",
+        "sim": 0.75,
+        "owner_ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "result": {
+    "notes": {
+      "title": "Partner Portal Launch Sync",
+      "summary": [
+        "Aisha took over the API docs from Ben and will deliver them before the partner beta on the 10th.",
+        "The partner beta stays on the 10th; the proposed public launch on the 20th was dropped, and the public date will be decided after the beta.",
+        "The portal will use the main brand logo instead of a new design.",
+        "Chloe will set up the sandbox key flow for partners this week."
+      ],
+      "decisions": [
+        {
+          "decision": "The public launch on the 20th is dropped, and the public launch date will be decided after the beta.",
+          "evidence": "Let's drop the public launch on the 20th and decide the public date after the beta."
+        },
+        {
+          "decision": "The portal will use the main brand logo rather than a new design.",
+          "evidence": "You're right, let's not spend time on that. Main logo it is."
+        }
+      ],
+      "action_items": [
+        {
+          "task": "Write the API docs for the partner portal.",
+          "owner": "Aisha",
+          "due": "before the 10th",
+          "evidence": "Fine, I'll have them before the 10th."
+        },
+        {
+          "task": "Set up the sandbox key flow for partners.",
+          "owner": "Chloe",
+          "due": "this week",
+          "evidence": "I'll set it up myself this week."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "What will the public launch date be? It is to be decided after the beta.",
+          "evidence": "decide the public date after the beta."
+        }
+      ]
+    },
+    "dropped": [],
+    "repaired": false,
+    "chunks": 1,
+    "issues_before_repair": 0,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2166,
+      "output_tokens": 436,
+      "steps": [
+        {
+          "step": "extract",
+          "input_tokens": 2166,
+          "output_tokens": 436,
+          "seconds": 6.1
+        }
+      ]
+    },
+    "seconds": 6.1
+  },
+  "score": {
+    "actions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 2,
+      "owner_correct": 2,
+      "due_correct": 2,
+      "due_gold": 2
+    },
+    "decisions": {
+      "tp": 2,
+      "pred": 2,
+      "gold": 3
+    },
+    "rows": [
+      {
+        "pred": "Set up the sandbox key flow for partners.",
+        "gold": "Set up the sandbox key flow for partners",
+        "sim": 1.0,
+        "owner_ok": true
+      },
+      {
+        "pred": "Write the API docs for the partner portal.",
+        "gold": "Write the API docs",
+        "sim": 0.75,
+        "owner_ok": true
+      }
+    ]
+  }
+}

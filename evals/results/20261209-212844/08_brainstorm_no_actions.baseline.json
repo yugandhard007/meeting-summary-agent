@@ -1,0 +1,28 @@
+{
+  "text": "**Key updates**\n- Brainstorm for the hackathon theme \"AI for small shops.\" Leo noted at the start that no decisions would be made.\n- Ideas proposed:\n  - **WhatsApp stock bot** (Maya): answers customer questions like \"do you have size 9 in black?\"\n  - **Handwritten bill digitizer** (Ishaan): turns paper bills into a ledger, since many shops still use paper. Leo liked it but flagged that handwriting OCR is hard. Maya saw that as a fun challenge.\n  - **Festival-season demand forecasting** (Ishaan): helps shops avoid over- or under-ordering. Leo noted the team lacks the data.\n\n**Decisions**\n- None. Leo said they'll revisit the ideas next time.\n\n**Action items**\n- No tasks were formally assigned. Two follow-ups were suggested without owners:\n  - Research which current models handle handwriting well (raised by Maya)\n  - Look for open retail datasets for forecasting (raised by Maya)",
+  "score": {
+    "actions": {
+      "tp": 0,
+      "pred": 2,
+      "gold": 0,
+      "owner_correct": 0,
+      "due_correct": 0,
+      "due_gold": 0
+    },
+    "decisions": {
+      "tp": 0,
+      "pred": 0,
+      "gold": 0
+    },
+    "rows": [
+      {
+        "pred": "Research which current models handle handwriting well (raised by Maya)",
+        "gold": null
+      },
+      {
+        "pred": "Look for open retail datasets for forecasting (raised by Maya)",
+        "gold": null
+      }
+    ]
+  }
+}

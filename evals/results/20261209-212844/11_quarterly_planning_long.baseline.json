@@ -1,0 +1,98 @@
+{
+  "text": "## Key updates\n- **Warehouse migration:** About 60% of tables have moved. The remaining 40% are the hardest: finance models (which feed the monthly close) and about 30 legacy event pipeline jobs.\n- **Old cluster cost:** About $18k/month. Pedro accepts this for 1–2 months, not longer.\n- **Self-serve analytics:**\n  - The semantic layer has 12 metrics and about 40 weekly users.\n  - Tickets fell only from about 90 to about 80 per month.\n  - Two reasons: the most-wanted metrics (cohort retention, revenue) are missing, and users distrust numbers that differ from the old (sometimes wrong) dashboards.\n- **Feature store:**\n  - The pilot with the recommendations team performs well (p99 about 12ms).\n  - Fraud needs streaming features (about 6 weeks of work). Search needs daily batch embeddings (about 2 weeks).\n  - Keiko's team is only 2 people.\n- **Budget:**\n  - The team spent 112% of its cloud budget last quarter, mainly from running both warehouses plus costly ad hoc queries.\n  - One $4k query came from the marketing attribution notebook, which has no date filter.\n- **Open question:** Should the semantic layer migrate before or after the finance tables? The revenue metrics depend on the finance tables.\n\n## Decisions\n- **Finance tables:** Run both warehouses in parallel for the January close. Reconcile to the cent, with sign-off by a finance reviewer who did not run the migration. Decommission the old warehouse once reconciliation passes.\n- **Unused pipelines:** Switch off any legacy job with no reads in 90 days instead of migrating it. Owners get 2 weeks' notice.\n- **Revenue metrics:** Allowed in the semantic layer read-only, using finance-approved definitions.\n- **Old dashboards:** No retirements this quarter. Add banners pointing to the new versions and review usage in April.\n- **Feature store:** Build search batch embeddings this quarter. Streaming features for fraud are a firm commitment for next quarter, with Amara's team helping after the finance migration.\n- **Data quality:** No data quality tool purchase. Jonas builds lightweight checks instead.\n- **Query costs:** Set query cost limits on the new warehouse, starting at $500 per query.\n- **Ownership change:** The finance migration plan moves from Amara to Lucas. Amara becomes the engineering reviewer.\n- **Not doing this quarter:** Full data quality tool, streaming features, dashboard retirements.\n\n## Action items\n- **Lucas:** Write the finance migration plan, including the parallel run and a named finance reviewer. Share with Pedro by the 20th.\n- **Victor:** Tell Lucas about the reassignment today.\n- **Amara:** Run the query log analysis and send the list of switch-off candidates by end of next week.\n- **Amara:** Set per-user and per-service-account query cost limits next week.\n- **Jonas:** Set up the revenue definitions session with Pedro's team in the first week of January.\n- **Jonas:** Add cohort retention and finance-approved revenue metrics to the semantic layer this quarter.\n- **Jonas:** Add banners to about 25 old dashboards.\n- **Jonas:** Fix the marketing attribution notebook (add a date partition filter) this week.\n- **Jonas:** Build freshness and row-count checks with Slack alerts on the top 20 tables by end of February.\n- **Keiko:** Tell the fraud team lead this week that streaming moves to next quarter as a firm commitment.\n- **Keiko and Tariq:** Put search batch embeddings into production by end of January.\n- **Victor:** Deliver the quarterly cost forecast, including the parallel run, to Pedro by the 22nd.\n- **Amara and Jonas:** Decide offline on the semantic layer migration order (no date set).",
+  "score": {
+    "actions": {
+      "tp": 13,
+      "pred": 13,
+      "gold": 13,
+      "owner_correct": 13,
+      "due_correct": 11,
+      "due_gold": 11
+    },
+    "decisions": {
+      "tp": 7,
+      "pred": 9,
+      "gold": 7
+    },
+    "rows": [
+      {
+        "pred": "Jonas: Add cohort retention and finance-approved revenue metrics to the semantic layer this quarter.",
+        "gold": "Add cohort retention and finance-approved revenue metrics to the semantic layer",
+        "sim": 0.9,
+        "owner_ok": true
+      },
+      {
+        "pred": "Amara: Set per-user and per-service-account query cost limits next week.",
+        "gold": "Set per-user and per-service-account query cost limits on the new warehouse",
+        "sim": 0.84,
+        "owner_ok": true
+      },
+      {
+        "pred": "Lucas: Write the finance migration plan, including the parallel run and a named finance reviewer. Share with Pedro by the 20th.",
+        "gold": "Write the finance tables migration plan with the parallel run and a named finance reviewer, and share it with Pedro",
+        "sim": 0.83,
+        "owner_ok": true
+      },
+      {
+        "pred": "Jonas: Fix the marketing attribution notebook (add a date partition filter) this week.",
+        "gold": "Fix the marketing attribution notebook with a date partition filter",
+        "sim": 0.82,
+        "owner_ok": true
+      },
+      {
+        "pred": "Jonas: Build freshness and row-count checks with Slack alerts on the top 20 tables by end of February.",
+        "gold": "Build freshness and row count checks on the top twenty tables with Slack alerts",
+        "sim": 0.78,
+        "owner_ok": true
+      },
+      {
+        "pred": "Amara: Run the query log analysis and send the list of switch-off candidates by end of next week.",
+        "gold": "Run the query log analysis and send the list of candidate jobs to switch off",
+        "sim": 0.73,
+        "owner_ok": true
+      },
+      {
+        "pred": "Keiko: Tell the fraud team lead this week that streaming moves to next quarter as a firm commitment.",
+        "gold": "Tell the fraud team lead that streaming features move to next quarter",
+        "sim": 0.63,
+        "owner_ok": true
+      },
+      {
+        "pred": "Victor: Deliver the quarterly cost forecast, including the parallel run, to Pedro by the 22nd.",
+        "gold": "Prepare the cloud cost forecast for this quarter including the parallel run",
+        "sim": 0.56,
+        "owner_ok": true
+      },
+      {
+        "pred": "Jonas: Add banners to about 25 old dashboards.",
+        "gold": "Put a banner on each old dashboard pointing to the new version",
+        "sim": 0.5,
+        "owner_ok": true
+      },
+      {
+        "pred": "Jonas: Set up the revenue definitions session with Pedro's team in the first week of January.",
+        "gold": "Set up a session with finance to agree revenue metric definitions",
+        "sim": 0.44,
+        "owner_ok": true
+      },
+      {
+        "pred": "Keiko and Tariq: Put search batch embeddings into production by end of January.",
+        "gold": "Build daily batch embeddings for search in the feature store",
+        "sim": 0.38,
+        "owner_ok": true
+      },
+      {
+        "pred": "Victor: Tell Lucas about the reassignment today.",
+        "gold": "Tell Lucas he owns the finance migration plan",
+        "sim": 0.36,
+        "owner_ok": true
+      },
+      {
+        "pred": "Amara and Jonas: Decide offline on the semantic layer migration order (no date set).",
+        "gold": "Decide whether to migrate the semantic layer before or after the finance tables",
+        "sim": 0.35,
+        "owner_ok": true
+      }
+    ]
+  }
+}
